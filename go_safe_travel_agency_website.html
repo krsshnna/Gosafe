@@ -1,0 +1,1399 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GO SAFE | We Care For Your Journey — Indian Travel Agency</title>
+  <meta name="description" content="Discover beautiful destinations across India, unforgettable experiences, and perfectly planned holidays with GO SAFE. Your Journey, Our Responsibility." />
+
+  <!-- Google Fonts: Playfair Display (Editorial Serif) & Plus Jakarta Sans (Modern Sans) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Custom Tailwind Configuration Matching GO SAFE Brand Identity -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              navy: '#0B3954',
+              navyDark: '#07273B',
+              teal: '#1C7293',
+              tealLight: '#2A8C9D',
+              gold: '#E5A04D',
+              goldLight: '#F2C17D',
+              ivory: '#FAF7F2',
+              sand: '#F3ECE1',
+            },
+            whatsapp: {
+              DEFAULT: '#25D366',
+              hover: '#1EBE5D',
+            }
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          boxShadow: {
+            'soft': '0 10px 30px -10px rgba(11, 57, 84, 0.08)',
+            'card-hover': '0 20px 40px -12px rgba(11, 57, 84, 0.16)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Subtle reveal animation for IntersectionObserver */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Smooth modal transitions */
+    .modal-backdrop {
+      transition: opacity 0.25s ease;
+    }
+    .modal-panel {
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+    }
+
+    /* Subtle topographic pattern for Coming Soon section */
+    .topo-pattern {
+      background-image: radial-gradient(rgba(229, 160, 77, 0.14) 1px, transparent 1px),
+                        radial-gradient(rgba(42, 140, 157, 0.14) 1px, transparent 1px);
+      background-size: 32px 32px;
+      background-position: 0 0, 16px 16px;
+    }
+  </style>
+</head>
+
+<body class="bg-brand-ivory text-slate-800 font-sans antialiased selection:bg-brand-gold/30 selection:text-brand-navy overflow-x-hidden">
+
+  <!-- =====================================================================
+       STICKY NAVIGATION BAR
+       Order: GO SAFE Logo | Home | Tour Themes | Packages | Destinations | About Us | Contact | WhatsApp Enquiry
+  ====================================================================== -->
+  <header id="navbar" class="fixed top-0 inset-x-0 z-50 transition-all duration-300 bg-brand-navy/85 backdrop-blur-md border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <!-- Brand Logo & Name -->
+        <a href="#home" class="flex items-center gap-3 group focus:outline-none" aria-label="GO SAFE Home">
+          <div class="w-12 h-12 rounded-full bg-white p-0.5 shadow-md ring-2 ring-brand-gold/60 group-hover:ring-brand-gold transition-all flex-shrink-0 flex items-center justify-center overflow-hidden" data-logo-slot="nav">
+            <!-- Populated via JS with faithful SVG emblem or custom PNG -->
+          </div>
+          <div class="flex flex-col">
+            <span class="font-serif text-xl font-bold tracking-wider text-white leading-none">GO SAFE</span>
+            <span class="text-[10px] font-semibold tracking-[0.16em] text-brand-goldLight uppercase mt-1">We Care For Your Journey.</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden lg:flex items-center gap-6 xl:gap-7" aria-label="Primary Navigation">
+          <a href="#home" class="text-sm font-medium text-white/90 hover:text-brand-goldLight transition-colors">Home</a>
+          <a href="#themes" class="text-sm font-medium text-white/90 hover:text-brand-goldLight transition-colors">Tour Themes</a>
+          <a href="#packages" class="text-sm font-medium text-white/90 hover:text-brand-goldLight transition-colors">Packages</a>
+          <a href="#destinations" class="text-sm font-medium text-white/90 hover:text-brand-goldLight transition-colors">Destinations</a>
+          <a href="#about" class="text-sm font-medium text-white/90 hover:text-brand-goldLight transition-colors">About Us</a>
+          <a href="#contact" class="text-sm font-medium text-white/90 hover:text-brand-goldLight transition-colors">Contact</a>
+          <a id="nav-whatsapp-btn" href="#" target="_blank" rel="noopener noreferrer"
+             class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-whatsapp hover:bg-whatsapp-hover text-white text-sm font-semibold shadow-md hover:shadow-lg transition-all transform hover:-translate-y-0.5">
+            <span data-wa-icon class="w-4 h-4 inline-flex"></span>
+            <span>WhatsApp Enquiry</span>
+          </a>
+        </nav>
+
+        <!-- Mobile Menu Button -->
+        <div class="flex items-center gap-3 lg:hidden">
+          <button id="mobile-menu-btn" type="button" aria-label="Open navigation menu" aria-expanded="false"
+                  class="p-2.5 rounded-xl text-white hover:bg-white/10 focus:outline-none focus:ring-2 focus:ring-brand-gold transition-colors">
+            <svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+            <svg id="menu-icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-brand-navyDark/95 backdrop-blur-xl border-t border-white/10">
+      <nav class="px-4 pt-4 pb-6 space-y-2" aria-label="Mobile Navigation">
+        <a href="#home" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-white hover:bg-white/10 transition-colors">Home</a>
+        <a href="#themes" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-white hover:bg-white/10 transition-colors">Tour Themes</a>
+        <a href="#packages" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-white hover:bg-white/10 transition-colors">Packages</a>
+        <a href="#destinations" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-white hover:bg-white/10 transition-colors">Destinations</a>
+        <a href="#about" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-white hover:bg-white/10 transition-colors">About Us</a>
+        <a href="#contact" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-white hover:bg-white/10 transition-colors">Contact</a>
+        <div class="pt-3">
+          <a id="mobile-whatsapp-btn" href="#" target="_blank" rel="noopener noreferrer"
+             class="flex items-center justify-center gap-2 w-full px-5 py-3.5 rounded-xl bg-whatsapp hover:bg-whatsapp-hover text-white font-semibold shadow-md transition-colors">
+            <span data-wa-icon class="w-5 h-5 inline-flex"></span>
+            <span>WhatsApp Enquiry</span>
+          </a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- =====================================================================
+         SECTION 1: HOMEPAGE HERO SECTION
+    ====================================================================== -->
+    <section id="home" class="relative min-h-screen flex items-center justify-center pt-20 overflow-hidden">
+      <!-- Background Photography -->
+      <div class="absolute inset-0 z-0">
+        <img
+          src="https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?auto=format&fit=crop&w=2000&q=85"
+          alt="Majestic Himalayan mountain valley in India"
+          class="w-full h-full object-cover object-center scale-105"
+          onerror="this.src='https://placehold.co/1920x1080/0B3954/F2C17D?text=GO+SAFE+India+Travel'"
+        />
+        <!-- Deep Navy & Sunset Gradient Overlay for Crisp Legibility -->
+        <div class="absolute inset-0 bg-gradient-to-b from-brand-navyDark/85 via-brand-navy/70 to-brand-navyDark/90"></div>
+        <div class="absolute inset-0 bg-gradient-to-r from-brand-navyDark/60 via-transparent to-brand-navyDark/60"></div>
+      </div>
+
+      <!-- Hero Content -->
+      <div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 text-center">
+        <!-- Official Circular Emblem Badge -->
+        <div class="inline-flex flex-col items-center mb-6 reveal">
+          <div class="w-28 h-28 sm:w-32 sm:h-32 rounded-full bg-white p-1.5 shadow-2xl ring-4 ring-brand-gold/40 mb-4 flex items-center justify-center overflow-hidden" data-logo-slot="hero">
+            <!-- Populated via JS -->
+          </div>
+          <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-brand-gold/40 text-brand-goldLight text-xs sm:text-sm font-semibold tracking-[0.2em] uppercase">
+            WE CARE FOR YOUR JOURNEY.
+          </span>
+        </div>
+
+        <!-- Main Heading -->
+        <h1 class="font-serif text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-white tracking-tight leading-tight mb-6 reveal">
+          Your Journey,<br class="hidden sm:inline" />
+          <span class="text-brand-goldLight">Our Responsibility.</span>
+        </h1>
+
+        <!-- Subtitle -->
+        <p class="max-w-2xl mx-auto text-base sm:text-lg md:text-xl text-slate-200 leading-relaxed mb-10 reveal">
+          Discover beautiful destinations, unforgettable experiences and perfectly planned holidays with GO SAFE.
+        </p>
+
+        <!-- Primary CTAs -->
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4 reveal">
+          <a href="#packages"
+             class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-full bg-brand-gold hover:bg-brand-goldLight text-brand-navyDark font-bold text-base shadow-xl hover:shadow-2xl transition-all transform hover:-translate-y-0.5">
+            <span>Explore Packages</span>
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </a>
+          <a id="hero-whatsapp-btn" href="#" target="_blank" rel="noopener noreferrer"
+             class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-full bg-whatsapp hover:bg-whatsapp-hover text-white font-bold text-base shadow-xl hover:shadow-2xl transition-all transform hover:-translate-y-0.5">
+            <span data-wa-icon class="w-5 h-5 inline-flex"></span>
+            <span>WhatsApp Enquiry</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Subtle Scroll Cue -->
+      <a href="#themes" aria-label="Scroll to Tour Themes" class="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 text-white/70 hover:text-brand-goldLight transition-colors animate-bounce">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+        </svg>
+      </a>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 2: DIFFERENT TOUR THEMES
+    ====================================================================== -->
+    <section id="themes" class="py-20 sm:py-28 bg-brand-ivory">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Section Header -->
+        <div class="max-w-3xl mx-auto text-center mb-14 sm:mb-16 reveal">
+          <span class="inline-block text-xs font-bold tracking-[0.22em] uppercase text-brand-teal mb-3">Curated Travel Styles</span>
+          <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-brand-navy mb-4">Explore Tour Themes</h2>
+          <p class="text-slate-600 text-base sm:text-lg leading-relaxed">
+            Whether you seek misty Himalayan peaks, serene coastal shores, spiritual retreats, or family getaways, choose a travel theme tailored to your holiday style.
+          </p>
+        </div>
+
+        <!-- Dynamic Grid of 8 Tour Themes (Populated by JS) -->
+        <div id="themes-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-7">
+          <!-- Rendered from TOUR_THEMES array -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 3: FEATURED TOUR PACKAGES
+    ====================================================================== -->
+    <section id="packages" class="py-20 sm:py-28 bg-white border-y border-brand-sand">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Section Header -->
+        <div class="max-w-3xl mx-auto text-center mb-14 sm:mb-16 reveal">
+          <span class="inline-block text-xs font-bold tracking-[0.22em] uppercase text-brand-gold mb-3">Handpicked Itineraries</span>
+          <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-brand-navy mb-4">Featured Tour Packages</h2>
+          <p class="text-slate-600 text-base sm:text-lg leading-relaxed">
+            Discover our signature Indian holiday circuits. Every package can be customized to match your travel dates, group size, and comfort preferences.
+          </p>
+        </div>
+
+        <!-- Dynamic Grid of Featured Packages (Populated by JS) -->
+        <div id="packages-grid" class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+          <!-- Rendered from FEATURED_PACKAGES array -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 4: MORE DESTINATIONS COMING SOON
+    ====================================================================== -->
+    <section id="destinations" class="relative py-20 sm:py-24 bg-brand-navy overflow-hidden">
+      <!-- Topographic Motif & Decorative Gradients -->
+      <div class="absolute inset-0 topo-pattern opacity-80"></div>
+      <div class="absolute -top-24 -right-24 w-80 h-80 rounded-full bg-brand-teal/20 blur-3xl"></div>
+      <div class="absolute -bottom-24 -left-24 w-80 h-80 rounded-full bg-brand-gold/15 blur-3xl"></div>
+
+      <div class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center reveal">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-brand-gold/40 text-brand-goldLight text-xs font-semibold tracking-[0.2em] uppercase mb-6">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          <span>Expanding Horizons</span>
+        </div>
+
+        <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-white leading-tight mb-6">
+          More Destinations. More Memories. <span class="text-brand-goldLight">Coming Soon!</span>
+        </h2>
+
+        <p class="text-slate-200 text-base sm:text-lg leading-relaxed max-w-2xl mx-auto mb-10">
+          We are continuously expanding our travel experiences. Stay connected with GO SAFE as we bring you more exciting destinations and holiday packages.
+        </p>
+
+        <a id="custom-trip-wa-btn" href="#" target="_blank" rel="noopener noreferrer"
+           class="inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-full bg-whatsapp hover:bg-whatsapp-hover text-white font-bold text-base shadow-xl hover:shadow-2xl transition-all transform hover:-translate-y-0.5">
+          <span data-wa-icon class="w-5 h-5 inline-flex"></span>
+          <span>Plan a Custom Trip on WhatsApp</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 5: ABOUT GO SAFE
+    ====================================================================== -->
+    <section id="about" class="py-20 sm:py-28 bg-brand-ivory">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+          <!-- Visual Column -->
+          <div class="lg:col-span-5 relative reveal">
+            <div class="relative rounded-3xl overflow-hidden shadow-2xl border-4 border-white">
+              <img
+                src="https://images.unsplash.com/photo-1593693397690-362cb9666fc2?auto=format&fit=crop&w=1000&q=85"
+                alt="Serene Kerala backwaters and Indian travel landscape"
+                loading="lazy"
+                class="w-full h-[400px] sm:h-[460px] object-cover"
+                onerror="this.src='https://placehold.co/800x900/1C7293/FFFFFF?text=GO+SAFE+Travel'"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-brand-navy/60 via-transparent to-transparent"></div>
+            </div>
+
+            <!-- Floating Brand Emblem Card -->
+            <div class="absolute -bottom-6 -right-3 sm:right-6 bg-white rounded-2xl p-4 shadow-xl border border-brand-sand flex items-center gap-3.5 max-w-xs">
+              <div class="w-14 h-14 rounded-full flex-shrink-0 overflow-hidden" data-logo-slot="about"></div>
+              <div>
+                <p class="font-serif font-bold text-brand-navy text-base leading-tight">GO SAFE</p>
+                <p class="text-[11px] font-semibold tracking-wider text-brand-teal uppercase mt-0.5">We Care For Your Journey.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Content Column (Populated from SITE_CONFIG.about for easy editing) -->
+          <div class="lg:col-span-7 pt-4 lg:pt-0 reveal">
+            <span class="inline-block text-xs font-bold tracking-[0.22em] uppercase text-brand-teal mb-3">About GO SAFE</span>
+            <h2 id="about-heading" class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-brand-navy leading-tight mb-6">
+              Travel With Confidence. Travel With GO SAFE.
+            </h2>
+
+            <div id="about-paragraphs" class="space-y-4 text-slate-600 text-base sm:text-lg leading-relaxed">
+              <!-- Populated via JS from SITE_CONFIG.about -->
+            </div>
+
+            <div class="mt-8 pt-6 border-t border-brand-sand flex flex-wrap items-center gap-4">
+              <a href="#services"
+                 class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-brand-navy hover:bg-brand-teal text-white font-semibold text-sm transition-colors">
+                <span>Explore Our Services</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                </svg>
+              </a>
+              <a href="#contact"
+                 class="inline-flex items-center gap-2 px-6 py-3 rounded-full border-2 border-brand-navy/20 hover:border-brand-navy text-brand-navy font-semibold text-sm transition-colors">
+                <span>Get in Touch</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 6: OUR TRAVEL SERVICES
+    ====================================================================== -->
+    <section id="services" class="py-20 sm:py-28 bg-white border-t border-brand-sand">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl mx-auto text-center mb-14 sm:mb-16 reveal">
+          <span class="inline-block text-xs font-bold tracking-[0.22em] uppercase text-brand-gold mb-3">End-to-End Travel Care</span>
+          <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-brand-navy mb-4">Our Travel Services</h2>
+          <p class="text-slate-600 text-base sm:text-lg leading-relaxed">
+            From curated domestic tour packages to comfortable stays, private cabs, and houseboat bookings, we handle every detail of your trip.
+          </p>
+        </div>
+
+        <!-- Dynamic Grid of 7 Services -->
+        <div id="services-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+          <!-- Rendered from TRAVEL_SERVICES array -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 7: WHY CHOOSE GO SAFE?
+    ====================================================================== -->
+    <section id="why-us" class="py-20 sm:py-28 bg-brand-navy text-white relative overflow-hidden">
+      <div class="absolute top-0 right-0 w-96 h-96 bg-brand-teal/15 rounded-full blur-3xl -translate-y-1/2 translate-x-1/3"></div>
+      <div class="absolute bottom-0 left-0 w-96 h-96 bg-brand-gold/10 rounded-full blur-3xl translate-y-1/2 -translate-x-1/3"></div>
+
+      <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl mx-auto text-center mb-14 sm:mb-16 reveal">
+          <span class="inline-block text-xs font-bold tracking-[0.22em] uppercase text-brand-goldLight mb-3">Our Commitment</span>
+          <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-white mb-4">Why Choose GO SAFE?</h2>
+          <p class="text-slate-300 text-base sm:text-lg leading-relaxed">
+            We focus on thoughtful planning, dependable arrangements, and attentive support so you can enjoy every moment of your journey.
+          </p>
+        </div>
+
+        <!-- Dynamic Grid of 5 Pillars -->
+        <div id="why-us-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-7 justify-center">
+          <!-- Rendered from WHY_CHOOSE_ITEMS array -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 8: CONTACT US
+    ====================================================================== -->
+    <section id="contact" class="py-20 sm:py-28 bg-brand-ivory">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl mx-auto text-center mb-14 sm:mb-16 reveal">
+          <span class="inline-block text-xs font-bold tracking-[0.22em] uppercase text-brand-teal mb-3">Start Planning Today</span>
+          <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-brand-navy mb-4">Contact Us</h2>
+          <p class="text-slate-600 text-base sm:text-lg leading-relaxed">
+            Have a destination in mind or need help choosing the right holiday? Reach out directly on WhatsApp or send us your trip enquiry below.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+          <!-- Left Column: Direct Contact Cards -->
+          <div class="lg:col-span-5 space-y-5 reveal">
+            <!-- Official WhatsApp Card -->
+            <a id="contact-whatsapp-card" href="#" target="_blank" rel="noopener noreferrer"
+               class="group flex items-start gap-4 p-6 rounded-2xl bg-white shadow-soft border border-brand-sand hover:border-whatsapp/50 hover:shadow-card-hover transition-all">
+              <div class="w-12 h-12 rounded-xl bg-whatsapp/10 text-whatsapp flex items-center justify-center flex-shrink-0 group-hover:bg-whatsapp group-hover:text-white transition-colors">
+                <span data-wa-icon class="w-6 h-6 inline-flex"></span>
+              </div>
+              <div>
+                <p class="text-xs font-bold uppercase tracking-wider text-whatsapp mb-1">Official WhatsApp Enquiry</p>
+                <p id="contact-wa-number" class="font-serif text-xl font-bold text-brand-navy">+91 8882752599</p>
+                <p class="text-sm text-slate-500 mt-1">Tap to chat directly with our travel planner on WhatsApp.</p>
+              </div>
+            </a>
+
+            <!-- Email Placeholder Card -->
+            <div class="flex items-start gap-4 p-6 rounded-2xl bg-white shadow-soft border border-brand-sand">
+              <div class="w-12 h-12 rounded-xl bg-brand-teal/10 text-brand-teal flex items-center justify-center flex-shrink-0">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                </svg>
+              </div>
+              <div>
+                <p class="text-xs font-bold uppercase tracking-wider text-brand-teal mb-1">Email</p>
+                <p id="contact-email-display" class="font-semibold text-brand-navy break-all">[your-email@gosafe.com — Editable Placeholder]</p>
+                <p class="text-xs text-slate-500 mt-1">Update in SITE_CONFIG.email when ready.</p>
+              </div>
+            </div>
+
+            <!-- Instagram Placeholder Card -->
+            <div class="flex items-start gap-4 p-6 rounded-2xl bg-white shadow-soft border border-brand-sand">
+              <div class="w-12 h-12 rounded-xl bg-brand-gold/15 text-brand-gold flex items-center justify-center flex-shrink-0">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                  <path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"></path>
+                  <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                </svg>
+              </div>
+              <div>
+                <p class="text-xs font-bold uppercase tracking-wider text-brand-gold mb-1">Instagram</p>
+                <p id="contact-insta-display" class="font-semibold text-brand-navy">[@gosafe_official — Editable Placeholder]</p>
+                <p class="text-xs text-slate-500 mt-1">Update in SITE_CONFIG.instagram when ready.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Interactive Enquiry Form -->
+          <div class="lg:col-span-7 bg-white rounded-3xl p-6 sm:p-8 lg:p-10 shadow-soft border border-brand-sand reveal">
+            <h3 class="font-serif text-2xl font-bold text-brand-navy mb-2">Send a Trip Enquiry</h3>
+            <p class="text-sm text-slate-500 mb-6">Fill in your preferences below and we will connect you directly to our WhatsApp desk with your details pre-filled.</p>
+
+            <!-- Inline Confirmation / Error Banner -->
+            <div id="form-feedback" class="hidden mb-6 p-4 rounded-xl text-sm font-medium"></div>
+
+            <form id="enquiry-form" novalidate class="space-y-5">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div>
+                  <label for="fullName" class="block text-sm font-semibold text-brand-navy mb-1.5">Full Name <span class="text-red-500">*</span></label>
+                  <input type="text" id="fullName" name="fullName" required placeholder="Enter your full name"
+                         class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-brand-ivory/40 text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-teal/40 focus:border-brand-teal transition-all" />
+                </div>
+                <div>
+                  <label for="phone" class="block text-sm font-semibold text-brand-navy mb-1.5">Phone / WhatsApp Number <span class="text-red-500">*</span></label>
+                  <input type="tel" id="phone" name="phone" required placeholder="+91 XXXXX XXXXX"
+                         class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-brand-ivory/40 text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-teal/40 focus:border-brand-teal transition-all" />
+                </div>
+              </div>
+
+              <div>
+                <label for="interest" class="block text-sm font-semibold text-brand-navy mb-1.5">Preferred Tour Theme or Package</label>
+                <select id="interest" name="interest"
+                        class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-brand-ivory/40 text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-teal/40 focus:border-brand-teal transition-all">
+                  <!-- Populated dynamically from FEATURED_PACKAGES and TOUR_THEMES -->
+                </select>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div>
+                  <label for="travelDate" class="block text-sm font-semibold text-brand-navy mb-1.5">Preferred Travel Month / Date</label>
+                  <input type="text" id="travelDate" name="travelDate" placeholder="e.g., Next Month / Flexible"
+                         class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-brand-ivory/40 text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-teal/40 focus:border-brand-teal transition-all" />
+                </div>
+                <div>
+                  <label for="travelers" class="block text-sm font-semibold text-brand-navy mb-1.5">Number of Travelers</label>
+                  <input type="number" id="travelers" name="travelers" min="1" placeholder="e.g., 2"
+                         class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-brand-ivory/40 text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-teal/40 focus:border-brand-teal transition-all" />
+                </div>
+              </div>
+
+              <div>
+                <label for="message" class="block text-sm font-semibold text-brand-navy mb-1.5">Special Requirements / Message</label>
+                <textarea id="message" name="message" rows="3" placeholder="Share any preferred destinations, hotel category, or customization requests..."
+                          class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-brand-ivory/40 text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-teal/40 focus:border-brand-teal transition-all resize-none"></textarea>
+              </div>
+
+              <button type="submit"
+                      class="w-full inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-xl bg-whatsapp hover:bg-whatsapp-hover text-white font-bold text-base shadow-lg hover:shadow-xl transition-all transform hover:-translate-y-0.5">
+                <span data-wa-icon class="w-5 h-5 inline-flex"></span>
+                <span>Send Enquiry via WhatsApp</span>
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =====================================================================
+       SECTION 9: FOOTER
+  ====================================================================== -->
+  <footer class="bg-brand-navyDark text-slate-300 border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8">
+        <!-- Brand Column -->
+        <div class="lg:col-span-4 space-y-4">
+          <a href="#home" class="inline-flex items-center gap-3.5">
+            <div class="w-14 h-14 rounded-full bg-white p-0.5 shadow-md ring-2 ring-brand-gold/50 flex-shrink-0 overflow-hidden" data-logo-slot="footer"></div>
+            <div>
+              <p class="font-serif text-2xl font-bold text-white tracking-wider leading-none">GO SAFE</p>
+              <p class="text-[11px] font-semibold tracking-[0.16em] text-brand-goldLight uppercase mt-1">We Care For Your Journey.</p>
+            </div>
+          </a>
+          <p class="text-sm text-slate-400 leading-relaxed max-w-sm">
+            Your Journey, Our Responsibility. Thoughtfully planned Indian holidays, customized itineraries, and dependable travel assistance.
+          </p>
+          <div class="pt-2">
+            <a id="footer-whatsapp-btn" href="#" target="_blank" rel="noopener noreferrer"
+               class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-whatsapp hover:bg-whatsapp-hover text-white text-sm font-semibold shadow-md transition-colors">
+              <span data-wa-icon class="w-4 h-4 inline-flex"></span>
+              <span>WhatsApp Contact</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="lg:col-span-3">
+          <h4 class="font-serif text-lg font-semibold text-white mb-4">Quick Links</h4>
+          <ul class="space-y-2.5 text-sm">
+            <li><a href="#home" class="hover:text-brand-goldLight transition-colors">Home</a></li>
+            <li><a href="#themes" class="hover:text-brand-goldLight transition-colors">Tour Themes</a></li>
+            <li><a href="#packages" class="hover:text-brand-goldLight transition-colors">Featured Packages</a></li>
+            <li><a href="#destinations" class="hover:text-brand-goldLight transition-colors">Destinations</a></li>
+            <li><a href="#about" class="hover:text-brand-goldLight transition-colors">About Us</a></li>
+            <li><a href="#contact" class="hover:text-brand-goldLight transition-colors">Contact Us</a></li>
+          </ul>
+        </div>
+
+        <!-- Featured Packages Links -->
+        <div class="lg:col-span-2">
+          <h4 class="font-serif text-lg font-semibold text-white mb-4">Packages</h4>
+          <ul id="footer-packages-list" class="space-y-2.5 text-sm">
+            <!-- Populated via JS -->
+          </ul>
+        </div>
+
+        <!-- Contact Details -->
+        <div class="lg:col-span-3">
+          <h4 class="font-serif text-lg font-semibold text-white mb-4">Connect With Us</h4>
+          <ul class="space-y-3 text-sm">
+            <li class="flex items-center gap-2.5">
+              <span class="text-whatsapp" data-wa-icon class="w-4 h-4 inline-flex"></span>
+              <a id="footer-wa-link" href="#" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors font-medium">+91 8882752599</a>
+            </li>
+            <li class="text-slate-400">
+              <span class="block text-xs uppercase tracking-wider text-slate-500">Email</span>
+              <span id="footer-email-display" class="break-all">[your-email@gosafe.com]</span>
+            </li>
+            <li class="text-slate-400">
+              <span class="block text-xs uppercase tracking-wider text-slate-500">Instagram</span>
+              <span id="footer-insta-display">[@gosafe_official]</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="mt-12 pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+        <p>&copy; <span id="current-year"></span> GO SAFE. All rights reserved.</p>
+        <p class="tracking-wider uppercase text-brand-goldLight/80">We Care For Your Journey.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       FLOATING WHATSAPP BUTTON (BOTTOM-RIGHT ON EVERY SCREEN)
+  ====================================================================== -->
+  <div class="fixed bottom-5 right-5 sm:bottom-6 sm:right-6 z-40 group">
+    <a id="floating-whatsapp-btn" href="#" target="_blank" rel="noopener noreferrer"
+       aria-label="Chat with GO SAFE on WhatsApp"
+       class="flex items-center gap-2.5 p-3.5 sm:p-4 rounded-full bg-whatsapp hover:bg-whatsapp-hover text-white shadow-2xl hover:shadow-whatsapp/40 transition-all transform hover:scale-105 focus:outline-none focus:ring-4 focus:ring-whatsapp/40">
+      <span data-wa-icon class="w-7 h-7 inline-flex"></span>
+    </a>
+    <!-- Hover Tooltip -->
+    <div class="pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-200 absolute right-full mr-3 top-1/2 -translate-y-1/2 whitespace-nowrap bg-brand-navyDark text-white text-xs font-semibold px-3.5 py-2 rounded-xl shadow-lg border border-white/10">
+      Chat with GO SAFE on WhatsApp
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       REUSABLE MODAL (FOR TOUR THEMES & PACKAGE DETAILS)
+  ====================================================================== -->
+  <div id="info-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <!-- Backdrop -->
+    <div id="modal-backdrop" class="modal-backdrop fixed inset-0 bg-brand-navyDark/75 backdrop-blur-sm opacity-0"></div>
+
+    <!-- Modal Panel -->
+    <div id="modal-panel" class="modal-panel relative z-10 w-full max-w-2xl max-h-[90vh] overflow-y-auto bg-white rounded-3xl shadow-2xl border border-brand-sand opacity-0 scale-95">
+      <!-- Close Button -->
+      <button id="modal-close-btn" type="button" aria-label="Close modal"
+              class="absolute top-4 right-4 z-20 w-10 h-10 rounded-full bg-white/90 hover:bg-white text-brand-navy shadow-md flex items-center justify-center transition-colors focus:outline-none focus:ring-2 focus:ring-brand-gold">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+      <!-- Dynamic Modal Body -->
+      <div id="modal-content"></div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MODULAR JAVASCRIPT DATA & RENDERING ENGINE
+       Edit SITE_CONFIG, TOUR_THEMES, FEATURED_PACKAGES, TRAVEL_SERVICES,
+       and WHY_CHOOSE_ITEMS below to easily expand or update the website.
+  ====================================================================== -->
+  <script>
+    /**
+     * 1. SITE CONFIGURATION
+     * Easily update logoImageUrl, contact placeholders, and About Us story here.
+     */
+    const SITE_CONFIG = {
+      companyName: 'GO SAFE',
+      tagline: 'WE CARE FOR YOUR JOURNEY.',
+      // Optional: Provide a path or URL to your PNG logo (e.g., './GOSAFE LOGO.png').
+      // Leave empty ('') to use the built-in faithful inline SVG recreation of the official GO SAFE emblem.
+      logoImageUrl: '',
+      whatsappNumber: '918882752599',
+      whatsappDisplay: '+91 8882752599',
+      emailPlaceholder: '[your-email@gosafe.com — Editable Placeholder]',
+      instagramPlaceholder: '[@gosafe_official — Editable Placeholder]',
+      about: {
+        heading: 'Travel With Confidence. Travel With GO SAFE.',
+        // Editable company story paragraphs — replace with your actual story anytime
+        paragraphs: [
+          'At GO SAFE, we believe every holiday should feel effortless, memorable, and thoughtfully organized. Guided by our promise — "We Care For Your Journey." — we craft travel experiences across India that bring together scenic beauty, cultural richness, and dependable comfort.',
+          'Whether you are planning a relaxing hill station retreat, a coastal getaway, a family vacation, a romantic honeymoon, or a spiritual pilgrimage, our focus is on personalized planning and attentive assistance at every step.',
+          '[Editable Company Story Placeholder: Add your official GO SAFE company background, mission, and team introduction here whenever you are ready.]'
+        ]
+      }
+    };
+
+    /**
+     * 2. TOUR THEMES DATA (8 Distinct Themes)
+     * Add or edit themes here; the UI grid and contact dropdown update automatically.
+     */
+    const TOUR_THEMES = [
+      {
+        id: 'hill-stations',
+        title: 'Hill Station & Mountain Escapes',
+        destinations: ['Manali', 'Shimla', 'Kashmir', 'Mussoorie', 'Darjeeling'],
+        description: 'Breathe in crisp mountain air, pine-covered valleys, and panoramic Himalayan views designed for peaceful retreats.',
+        image: 'https://images.unsplash.com/photo-1595815771614-ade9d652a65d?auto=format&fit=crop&w=900&q=80'
+      },
+      {
+        id: 'beach-coastal',
+        title: 'Beach & Coastal Holidays',
+        destinations: ['Goa', 'Kerala', 'Andaman', 'Lakshadweep'],
+        description: 'Unwind by golden shores, turquoise lagoons, and palm-fringed coastlines with leisurely seaside itineraries.',
+        image: 'https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?auto=format&fit=crop&w=900&q=80'
+      },
+      {
+        id: 'adventure-nature',
+        title: 'Adventure & Nature Tours',
+        destinations: ['Rishikesh', 'Kasol', 'Spiti Valley', 'Ladakh'],
+        description: 'Experience high-altitude passes, river valleys, scenic treks, and unforgettable outdoor journeys in the lap of nature.',
+        image: 'https://images.unsplash.com/photo-1581793745862-99fde7fa73d2?auto=format&fit=crop&w=900&q=80'
+      },
+      {
+        id: 'family-holidays',
+        title: 'Family Holiday Packages',
+        destinations: ['Kerala', 'Rajasthan', 'Himachal Pradesh', 'Uttarakhand'],
+        description: 'Comfortable, well-paced itineraries crafted for multi-generational families to create lasting memories together.',
+        image: 'https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?auto=format&fit=crop&w=900&q=80'
+      },
+      {
+        id: 'romantic-honeymoon',
+        title: 'Romantic & Honeymoon Packages',
+        destinations: ['Kashmir', 'Manali', 'Udaipur', 'Andaman'],
+        description: 'Celebrate your special getaway with scenic stays, private transfers, and intimate moments in India’s most romantic locales.',
+        image: 'https://images.unsplash.com/photo-1599661046289-e31897846e41?auto=format&fit=crop&w=900&q=80'
+      },
+      {
+        id: 'spiritual-religious',
+        title: 'Spiritual & Religious Tours',
+        destinations: ['Varanasi', 'Ayodhya', 'Haridwar', 'Rishikesh', 'Vaishno Devi'],
+        description: 'Embark on peaceful, well-assisted sacred journeys to India’s revered temples, ghats, and spiritual centers.',
+        image: 'https://images.unsplash.com/photo-1561361513-2d000a50f0dc?auto=format&fit=crop&w=900&q=80'
+      },
+      {
+        id: 'luxury-premium',
+        title: 'Luxury & Premium Holidays',
+        destinations: ['Luxury Resorts', 'Premium Hotels', 'Private Cabs', 'Customized Experiences'],
+        description: 'Indulge in handpicked luxury resorts, premium hospitality, private chauffeur-driven vehicles, and bespoke travel planning.',
+        image: 'https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=900&q=80'
+      },
+      {
+        id: 'weekend-getaways',
+        title: 'Weekend Getaways',
+        destinations: ['Short Trips', '2–3 Day Holidays', 'Nearby Destinations'],
+        description: 'Refresh and recharge with quick, hassle-free 2 to 3 day escapes to scenic hill towns, heritage spots, and nature resorts.',
+        image: 'https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&w=900&q=80'
+      }
+    ];
+
+    /**
+     * 3. FEATURED TOUR PACKAGES DATA
+     * Easily add new packages, update duration/price, or add day-by-day itinerary arrays here.
+     */
+    const FEATURED_PACKAGES = [
+      {
+        id: 'kerala-explorer',
+        title: 'Kerala Explorer',
+        destinations: ['Kochi', 'Munnar', 'Thekkady', 'Alleppey', 'Varkala', 'Trivandrum', 'Kanyakumari'],
+        overview: 'Experience the best of God’s Own Country—from misty tea plantations and wildlife sanctuaries to tranquil backwaters, coastal cliffs, and the southern tip of India.',
+        durationPlaceholder: 'Customizable (Duration Placeholder)',
+        pricePlaceholder: 'On Request (Price Placeholder)',
+        image: 'https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?auto=format&fit=crop&w=1000&q=80',
+        itineraryPlaceholder: [
+          'Day-by-day itinerary details can be added here.',
+          'Covers Kochi, Munnar, Thekkady, Alleppey, Varkala, Trivandrum, and Kanyakumari.',
+          'Fully customizable based on your arrival city and preferred duration.'
+        ],
+        inclusionsPlaceholder: [
+          'Accommodation arrangements (Placeholder — customizable hotel category)',
+          'Private cab & sightseeing transfers (Placeholder)',
+          'Houseboat / special experiences as per customized plan (Placeholder)'
+        ]
+      },
+      {
+        id: 'rajasthan-heritage',
+        title: 'Rajasthan Heritage Tour',
+        destinations: ['Jaipur', 'Udaipur', 'Jodhpur', 'Jaisalmer'],
+        overview: 'Step into royal history across grand forts, lakeside palaces, vibrant bazaars, and golden desert dunes in India’s most iconic heritage circuit.',
+        durationPlaceholder: 'Customizable (Duration Placeholder)',
+        pricePlaceholder: 'On Request (Price Placeholder)',
+        image: 'https://images.unsplash.com/photo-1477587458883-47145ed94245?auto=format&fit=crop&w=1000&q=80',
+        itineraryPlaceholder: [
+          'Day-by-day itinerary details can be added here.',
+          'Covers Jaipur, Udaipur, Jodhpur, and Jaisalmer.',
+          'Customizable pace with heritage stays and desert camp options.'
+        ],
+        inclusionsPlaceholder: [
+          'Comfortable hotel / heritage stay options (Placeholder)',
+          'Private air-conditioned cab for intercity & local sightseeing (Placeholder)',
+          'Customized itinerary assistance (Placeholder)'
+        ]
+      },
+      {
+        id: 'himachal-adventure',
+        title: 'Himachal Adventure',
+        destinations: ['Shimla', 'Manali', 'Kasol', 'Dharamshala'],
+        overview: 'Journey through cedar forests, snow-kissed mountain passes, riverside cafes, and serene Himalayan valleys across Himachal Pradesh’s favorite destinations.',
+        durationPlaceholder: 'Customizable (Duration Placeholder)',
+        pricePlaceholder: 'On Request (Price Placeholder)',
+        image: 'https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?auto=format&fit=crop&w=1000&q=80',
+        itineraryPlaceholder: [
+          'Day-by-day itinerary details can be added here.',
+          'Covers Shimla, Manali, Kasol, and Dharamshala.',
+          'Flexible routing tailored for families, couples, or groups.'
+        ],
+        inclusionsPlaceholder: [
+          'Handpicked mountain hotels & resorts (Placeholder)',
+          'Reliable mountain-experienced cab & driver (Placeholder)',
+          'Flexible sightseeing schedule (Placeholder)'
+        ]
+      }
+    ];
+
+    /**
+     * 4. TRAVEL SERVICES DATA (7 Services)
+     */
+    const TRAVEL_SERVICES = [
+      {
+        title: 'Domestic Tour Packages',
+        description: 'Well-planned holiday packages covering India’s most loved mountains, beaches, heritage cities, and spiritual circuits.',
+        icon: '<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/></svg>'
+      },
+      {
+        title: 'Hotel Reservations',
+        description: 'Comfortable stays selected to match your budget and preferences, from cozy boutique properties to premium resorts.',
+        icon: '<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>'
+      },
+      {
+        title: 'Cab & Transportation',
+        description: 'Clean, well-maintained vehicles with dependable drivers for airport transfers, sightseeing, and outstation journeys.',
+        icon: '<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"/></svg>'
+      },
+      {
+        title: 'Houseboat Bookings',
+        description: 'Authentic backwater houseboat experiences arranged with care for relaxing overnight cruises and scenic day trips.',
+        icon: '<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z"/></svg>'
+      },
+      {
+        title: 'Customized Tour Planning',
+        description: 'Tailor-made itineraries built around your exact travel dates, pace, interests, and preferred destinations.',
+        icon: '<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>'
+      },
+      {
+        title: 'Family & Group Holidays',
+        description: 'Seamless coordination for family vacations and group tours, ensuring comfort and enjoyment for every traveler.',
+        icon: '<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>'
+      },
+      {
+        title: 'Honeymoon Packages',
+        description: 'Thoughtfully curated romantic escapes featuring scenic destinations, private transfers, and special stay arrangements.',
+        icon: '<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>'
+      }
+    ];
+
+    /**
+     * 5. WHY CHOOSE GO SAFE DATA (5 Key Pillars)
+     */
+    const WHY_CHOOSE_ITEMS = [
+      {
+        title: 'Personalized Travel Experiences',
+        description: 'Every trip is shaped around your travel style, pace, and priorities rather than a one-size-fits-all template.'
+      },
+      {
+        title: 'Comfortable Accommodation',
+        description: 'We arrange clean, welcoming hotels, resorts, and stays that let you unwind comfortably after each day of exploration.'
+      },
+      {
+        title: 'Reliable Transportation',
+        description: 'Dependable cabs and smooth transfer coordination so you travel safely and punctually across every destination.'
+      },
+      {
+        title: 'Customized Holiday Packages',
+        description: 'Flexible itineraries that adapt easily to your preferred destinations, duration, group size, and budget.'
+      },
+      {
+        title: 'Dedicated Customer Assistance',
+        description: 'Responsive support via WhatsApp and phone from initial trip planning until you return home safely.'
+      }
+    ];
+
+    /**
+     * HELPER: Build WhatsApp URL with pre-filled message
+     */
+    function buildWhatsAppUrl(message) {
+      return `https://wa.me/${SITE_CONFIG.whatsappNumber}?text=${encodeURIComponent(message)}`;
+    }
+
+    /**
+     * HELPER: Official WhatsApp SVG Icon
+     */
+    const WHATSAPP_ICON_SVG = `
+      <svg viewBox="0 0 24 24" fill="currentColor" class="w-full h-full" aria-hidden="true">
+        <path d="M20.52 3.48A11.86 11.86 0 0012.06 0C5.47 0 .11 5.36.11 11.95c0 2.11.55 4.17 1.6 5.98L0 24l6.25-1.64a11.9 11.9 0 005.81 1.48h.01c6.59 0 11.95-5.36 11.95-11.95 0-3.19-1.24-6.19-3.5-8.41zm-8.46 18.34h-.01a9.9 9.9 0 01-5.05-1.38l-.36-.22-3.71.97.99-3.62-.24-.37a9.89 9.89 0 01-1.52-5.25c0-5.47 4.45-9.92 9.93-9.92 2.65 0 5.14 1.03 7.01 2.91a9.86 9.86 0 012.91 7.01c0 5.47-4.46 9.92-9.95 9.92zm5.44-7.43c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/>
+      </svg>
+    `;
+
+    /**
+     * HELPER: Faithful Inline SVG Recreation of the Official GO SAFE Circular Emblem Logo
+     * Matches: Deep Navy #0B3954 frame, Sunset Amber/Gold #E5A04D & #F2C17D sky with sun rays,
+     * layered navy/teal peaks, teal rolling hills, winding golden-sand road, curved "GOSAFE" above,
+     * decorative dots on left/right, and curved "WE CARE FOR YOUR JOURNEY." below.
+     */
+    function createGoSafeLogoSVG(uniqueId) {
+      if (SITE_CONFIG.logoImageUrl) {
+        return `<img src="${SITE_CONFIG.logoImageUrl}" alt="GO SAFE Official Logo" class="w-full h-full object-contain rounded-full" />`;
+      }
+      return `
+        <svg viewBox="0 0 240 240" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="GO SAFE - We Care For Your Journey">
+          <defs>
+            <clipPath id="emblem-clip-${uniqueId}">
+              <circle cx="120" cy="120" r="66" />
+            </clipPath>
+            <path id="top-arc-${uniqueId}" d="M 46,120 A 74,74 0 0,1 194,120" />
+            <path id="bottom-arc-${uniqueId}" d="M 38,124 A 82,82 0 0,0 202,124" />
+          </defs>
+
+          <!-- Outer White Background -->
+          <circle cx="120" cy="120" r="118" fill="#FFFFFF" />
+
+          <!-- Curved Top Brand Text: GOSAFE -->
+          <text fill="#0B3954" font-family="'Plus Jakarta Sans', sans-serif" font-weight="800" font-size="25" letter-spacing="5">
+            <textPath href="#top-arc-${uniqueId}" startOffset="50%" text-anchor="middle">GOSAFE</textPath>
+          </text>
+
+          <!-- Decorative Side Dots -->
+          <circle cx="34" cy="136" r="4.5" fill="#0B3954" />
+          <circle cx="206" cy="136" r="4.5" fill="#0B3954" />
+
+          <!-- Curved Bottom Tagline: WE CARE FOR YOUR JOURNEY. -->
+          <text fill="#0B3954" font-family="'Plus Jakarta Sans', sans-serif" font-weight="700" font-size="11.5" letter-spacing="1.4">
+            <textPath href="#bottom-arc-${uniqueId}" startOffset="50%" text-anchor="middle">WE CARE FOR YOUR JOURNEY.</textPath>
+          </text>
+
+          <!-- Inner Circular Landscape -->
+          <g clip-path="url(#emblem-clip-${uniqueId})">
+            <!-- Sunset Amber Sky -->
+            <rect x="50" y="50" width="140" height="140" fill="#E5A04D" />
+
+            <!-- Sun Rays -->
+            <g fill="#F2C17D" opacity="0.85">
+              <polygon points="120,100 50,62 50,76" />
+              <polygon points="120,100 50,86 50,98" />
+              <polygon points="120,100 190,62 190,76" />
+              <polygon points="120,100 190,86 190,98" />
+              <circle cx="120" cy="100" r="30" />
+            </g>
+
+            <!-- Mountain Peaks (Deep Navy Base + Teal & Gold Highlights) -->
+            <!-- Left Peak -->
+            <polygon points="50,136 86,92 114,136" fill="#0B3954" />
+            <polygon points="86,92 98,118 82,118" fill="#F2C17D" />
+            <polygon points="86,92 108,136 88,136" fill="#1C7293" />
+
+            <!-- Right Peak -->
+            <polygon points="126,136 158,95 190,136" fill="#0B3954" />
+            <polygon points="158,95 170,118 156,120" fill="#2A8C9D" />
+
+            <!-- Center Tallest Peak -->
+            <polygon points="78,142 120,78 164,142" fill="#0B3954" />
+            <polygon points="120,78 140,118 122,124" fill="#E5A04D" />
+            <polygon points="120,78 128,104 114,108" fill="#F2C17D" />
+            <polygon points="120,106 148,142 118,142" fill="#1C7293" />
+
+            <!-- Rolling Teal & Navy Hills -->
+            <path d="M50,136 Q90,124 130,140 T190,134 L190,190 L50,190 Z" fill="#1C7293" />
+            <path d="M50,146 Q95,138 132,154 T190,148 L190,190 L50,190 Z" fill="#0B3954" />
+
+            <!-- Winding Golden-Sand Road -->
+            <path d="M122,138 C108,146 104,154 126,162 C146,170 138,182 118,190 L138,190 C154,180 158,166 134,158 C116,152 118,145 128,138 Z" fill="#F2C17D" />
+            <path d="M124,138 C113,146 111,153 129,160 C145,167 142,179 126,190 L131,190 C148,179 150,166 132,159 C115,152 117,145 126,138 Z" fill="#E5A04D" opacity="0.65" />
+          </g>
+
+          <!-- Deep Navy Circular Emblem Border -->
+          <circle cx="120" cy="120" r="66" fill="none" stroke="#0B3954" stroke-width="5.5" />
+        </svg>
+      `;
+    }
+
+    /**
+     * RENDERING FUNCTIONS
+     */
+    function renderLogosAndIcons() {
+      document.querySelectorAll('[data-logo-slot]').forEach((slot, idx) => {
+        slot.innerHTML = createGoSafeLogoSVG(`slot-${idx}`);
+      });
+      document.querySelectorAll('[data-wa-icon]').forEach((el) => {
+        el.innerHTML = WHATSAPP_ICON_SVG;
+      });
+    }
+
+    function renderStaticLinksAndConfig() {
+      const generalMsg = `Hello ${SITE_CONFIG.companyName}, I would like to enquire about your tour packages and holiday planning services.`;
+      const customMsg = `Hello ${SITE_CONFIG.companyName}, I would like to plan a customized trip. Please share details and options.`;
+      const generalUrl = buildWhatsAppUrl(generalMsg);
+
+      document.getElementById('nav-whatsapp-btn').href = generalUrl;
+      document.getElementById('mobile-whatsapp-btn').href = generalUrl;
+      document.getElementById('hero-whatsapp-btn').href = generalUrl;
+      document.getElementById('footer-whatsapp-btn').href = generalUrl;
+      document.getElementById('footer-wa-link').href = generalUrl;
+      document.getElementById('floating-whatsapp-btn').href = generalUrl;
+      document.getElementById('contact-whatsapp-card').href = generalUrl;
+      document.getElementById('custom-trip-wa-btn').href = buildWhatsAppUrl(customMsg);
+
+      // Contact placeholders
+      document.getElementById('contact-wa-number').textContent = SITE_CONFIG.whatsappDisplay;
+      document.getElementById('contact-email-display').textContent = SITE_CONFIG.emailPlaceholder;
+      document.getElementById('contact-insta-display').textContent = SITE_CONFIG.instagramPlaceholder;
+      document.getElementById('footer-email-display').textContent = SITE_CONFIG.emailPlaceholder;
+      document.getElementById('footer-insta-display').textContent = SITE_CONFIG.instagramPlaceholder;
+
+      // About section
+      document.getElementById('about-heading').textContent = SITE_CONFIG.about.heading;
+      document.getElementById('about-paragraphs').innerHTML = SITE_CONFIG.about.paragraphs
+        .map((p) => `<p>${p}</p>`)
+        .join('');
+
+      // Current year
+      document.getElementById('current-year').textContent = new Date().getFullYear();
+    }
+
+    function renderTourThemes() {
+      const grid = document.getElementById('themes-grid');
+      grid.innerHTML = TOUR_THEMES.map((theme) => {
+        const waUrl = buildWhatsAppUrl(
+          `Hello ${SITE_CONFIG.companyName}, I am interested in your ${theme.title} packages. Please share available itineraries and pricing details.`
+        );
+        const destChips = theme.destinations
+          .slice(0, 4)
+          .map((d) => `<span class="px-2.5 py-1 rounded-full bg-brand-ivory text-brand-navy text-[11px] font-semibold border border-brand-sand">${d}</span>`)
+          .join('');
+        const extraCount = theme.destinations.length > 4
+          ? `<span class="px-2 py-1 rounded-full bg-brand-sand/60 text-brand-navy text-[11px] font-semibold">+${theme.destinations.length - 4}</span>`
+          : '';
+
+        return `
+          <article class="group bg-white rounded-3xl overflow-hidden shadow-soft hover:shadow-card-hover border border-brand-sand/80 flex flex-col transition-all duration-300 hover:-translate-y-1 reveal">
+            <div class="relative h-52 overflow-hidden bg-brand-navy">
+              <img src="${theme.image}" alt="${theme.title}" loading="lazy"
+                   class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                   onerror="this.src='https://placehold.co/800x600/0B3954/F2C17D?text=${encodeURIComponent(theme.title)}'" />
+              <div class="absolute inset-0 bg-gradient-to-t from-brand-navyDark/70 via-transparent to-transparent"></div>
+              <a href="${waUrl}" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp Enquiry for ${theme.title}"
+                 class="absolute top-3.5 right-3.5 w-9 h-9 rounded-full bg-whatsapp hover:bg-whatsapp-hover text-white shadow-md flex items-center justify-center transition-transform hover:scale-110">
+                <span class="w-4 h-4 inline-flex">${WHATSAPP_ICON_SVG}</span>
+              </a>
+            </div>
+            <div class="p-5 flex-1 flex flex-col">
+              <h3 class="font-serif text-xl font-bold text-brand-navy mb-2.5 leading-snug">${theme.title}</h3>
+              <div class="flex flex-wrap gap-1.5 mb-3">
+                ${destChips}${extraCount}
+              </div>
+              <p class="text-sm text-slate-600 leading-relaxed mb-5 flex-1">${theme.description}</p>
+              <button type="button" onclick="openThemeModal('${theme.id}')"
+                      class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-brand-navy/5 hover:bg-brand-navy text-brand-navy hover:text-white font-semibold text-sm transition-colors">
+                <span>Explore Packages</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                </svg>
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function renderFeaturedPackages() {
+      const grid = document.getElementById('packages-grid');
+      const footerList = document.getElementById('footer-packages-list');
+
+      grid.innerHTML = FEATURED_PACKAGES.map((pkg) => {
+        const waUrl = buildWhatsAppUrl(
+          `Hello ${SITE_CONFIG.companyName}, I am interested in your ${pkg.title} tour package. Please share the itinerary and pricing details.`
+        );
+        const chips = pkg.destinations
+          .map((d) => `<span class="px-2.5 py-1 rounded-full bg-brand-ivory text-brand-navy text-xs font-medium border border-brand-sand">${d}</span>`)
+          .join('');
+
+        return `
+          <article class="group bg-white rounded-3xl overflow-hidden shadow-soft hover:shadow-card-hover border border-brand-sand flex flex-col transition-all duration-300 hover:-translate-y-1.5 reveal">
+            <div class="relative h-64 overflow-hidden bg-brand-navy">
+              <img src="${pkg.image}" alt="${pkg.title}" loading="lazy"
+                   class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                   onerror="this.src='https://placehold.co/900x600/1C7293/FFFFFF?text=${encodeURIComponent(pkg.title)}'" />
+              <div class="absolute inset-0 bg-gradient-to-t from-brand-navyDark/75 via-transparent to-transparent"></div>
+              <div class="absolute bottom-4 left-5 right-5">
+                <h3 class="font-serif text-2xl font-bold text-white drop-shadow-sm">${pkg.title}</h3>
+              </div>
+            </div>
+
+            <div class="p-6 flex-1 flex flex-col">
+              <!-- Destinations Covered -->
+              <div class="mb-4">
+                <p class="text-[11px] font-bold uppercase tracking-wider text-brand-teal mb-2">Destinations Covered</p>
+                <div class="flex flex-wrap gap-1.5">${chips}</div>
+              </div>
+
+              <!-- Overview -->
+              <p class="text-sm text-slate-600 leading-relaxed mb-5 flex-1">${pkg.overview}</p>
+
+              <!-- Duration & Price Placeholders -->
+              <div class="grid grid-cols-2 gap-3 p-3.5 rounded-2xl bg-brand-ivory border border-brand-sand mb-5">
+                <div>
+                  <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-500">Duration</span>
+                  <span class="text-xs font-semibold text-brand-navy">${pkg.durationPlaceholder}</span>
+                </div>
+                <div class="border-l border-brand-sand pl-3">
+                  <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-500">Price</span>
+                  <span class="text-xs font-semibold text-brand-navy">${pkg.pricePlaceholder}</span>
+                </div>
+              </div>
+
+              <!-- Action Buttons -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <button type="button" onclick="openPackageModal('${pkg.id}')"
+                        class="inline-flex items-center justify-center gap-1.5 px-4 py-3 rounded-xl border-2 border-brand-navy text-brand-navy hover:bg-brand-navy hover:text-white font-semibold text-sm transition-colors">
+                  <span>View Details</span>
+                </button>
+                <a href="${waUrl}" target="_blank" rel="noopener noreferrer"
+                   class="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-whatsapp hover:bg-whatsapp-hover text-white font-semibold text-sm shadow-sm transition-colors">
+                  <span class="w-4 h-4 inline-flex">${WHATSAPP_ICON_SVG}</span>
+                  <span>WhatsApp Enquiry</span>
+                </a>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      // Populate Footer Packages List
+      footerList.innerHTML = FEATURED_PACKAGES.map(
+        (pkg) => `<li><a href="#packages" onclick="openPackageModal('${pkg.id}')" class="hover:text-brand-goldLight transition-colors">${pkg.title}</a></li>`
+      ).join('');
+    }
+
+    function renderServices() {
+      const grid = document.getElementById('services-grid');
+      grid.innerHTML = TRAVEL_SERVICES.map((service) => `
+        <div class="group p-6 rounded-3xl bg-brand-ivory/60 hover:bg-white border border-brand-sand hover:border-brand-teal/40 shadow-sm hover:shadow-card-hover transition-all duration-300 reveal">
+          <div class="w-12 h-12 rounded-2xl bg-brand-navy text-brand-goldLight group-hover:bg-brand-teal group-hover:text-white flex items-center justify-center mb-4 transition-colors">
+            ${service.icon}
+          </div>
+          <h3 class="font-serif text-lg font-bold text-brand-navy mb-2">${service.title}</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">${service.description}</p>
+        </div>
+      `).join('');
+    }
+
+    function renderWhyChooseUs() {
+      const grid = document.getElementById('why-us-grid');
+      grid.innerHTML = WHY_CHOOSE_ITEMS.map((item, idx) => `
+        <div class="p-7 rounded-3xl bg-white/5 backdrop-blur-sm border border-white/10 hover:border-brand-gold/50 hover:bg-white/10 transition-all duration-300 reveal">
+          <div class="w-10 h-10 rounded-full bg-brand-gold/20 text-brand-goldLight font-serif font-bold text-lg flex items-center justify-center mb-4 border border-brand-gold/30">
+            0${idx + 1}
+          </div>
+          <h3 class="font-serif text-xl font-bold text-white mb-2.5">${item.title}</h3>
+          <p class="text-sm text-slate-300 leading-relaxed">${item.description}</p>
+        </div>
+      `).join('');
+    }
+
+    function populateEnquiryDropdown() {
+      const select = document.getElementById('interest');
+      const pkgOptions = FEATURED_PACKAGES.map(
+        (p) => `<option value="${p.title} (Featured Package)">${p.title}</option>`
+      ).join('');
+      const themeOptions = TOUR_THEMES.map(
+        (t) => `<option value="${t.title} (Tour Theme)">${t.title}</option>`
+      ).join('');
+
+      select.innerHTML = `
+        <option value="Custom Holiday / General Enquiry">Custom Holiday / General Enquiry</option>
+        <optgroup label="Featured Tour Packages">${pkgOptions}</optgroup>
+        <optgroup label="Tour Themes">${themeOptions}</optgroup>
+      `;
+    }
+
+    /**
+     * MODAL SYSTEM (Theme Overview & Package Details)
+     */
+    const modal = document.getElementById('info-modal');
+    const modalBackdrop = document.getElementById('modal-backdrop');
+    const modalPanel = document.getElementById('modal-panel');
+    const modalContent = document.getElementById('modal-content');
+
+    function showModal(htmlContent) {
+      modalContent.innerHTML = htmlContent;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+
+      requestAnimationFrame(() => {
+        modalBackdrop.classList.remove('opacity-0');
+        modalPanel.classList.remove('opacity-0', 'scale-95');
+      });
+    }
+
+    function closeModal() {
+      modalBackdrop.classList.add('opacity-0');
+      modalPanel.classList.add('opacity-0', 'scale-95');
+      setTimeout(() => {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        document.body.style.overflow = '';
+      }, 250);
+    }
+
+    function openThemeModal(themeId) {
+      const theme = TOUR_THEMES.find((t) => t.id === themeId);
+      if (!theme) return;
+
+      const waUrl = buildWhatsAppUrl(
+        `Hello ${SITE_CONFIG.companyName}, I am interested in your ${theme.title} packages. Please share available itineraries and pricing details.`
+      );
+
+      const destList = theme.destinations
+        .map((d) => `<span class="px-3 py-1.5 rounded-full bg-brand-ivory text-brand-navy text-xs font-semibold border border-brand-sand">${d}</span>`)
+        .join('');
+
+      showModal(`
+        <div class="relative h-56 sm:h-64 overflow-hidden rounded-t-3xl bg-brand-navy">
+          <img src="${theme.image}" alt="${theme.title}" class="w-full h-full object-cover"
+               onerror="this.src='https://placehold.co/900x500/0B3954/F2C17D?text=${encodeURIComponent(theme.title)}'" />
+          <div class="absolute inset-0 bg-gradient-to-t from-brand-navyDark/85 via-brand-navyDark/20 to-transparent"></div>
+          <div class="absolute bottom-5 left-6 right-12">
+            <span class="inline-block text-[11px] font-bold uppercase tracking-[0.2em] text-brand-goldLight mb-1">Tour Theme</span>
+            <h3 id="modal-title" class="font-serif text-2xl sm:text-3xl font-bold text-white">${theme.title}</h3>
+          </div>
+        </div>
+        <div class="p-6 sm:p-8 space-y-6">
+          <p class="text-slate-600 leading-relaxed">${theme.description}</p>
+          <div>
+            <h4 class="text-xs font-bold uppercase tracking-wider text-brand-teal mb-3">Destinations & Highlights</h4>
+            <div class="flex flex-wrap gap-2">${destList}</div>
+          </div>
+          <div class="flex flex-col sm:flex-row gap-3 pt-2">
+            <a href="${waUrl}" target="_blank" rel="noopener noreferrer"
+               class="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-whatsapp hover:bg-whatsapp-hover text-white font-bold text-sm shadow-md transition-colors">
+              <span class="w-5 h-5 inline-flex">${WHATSAPP_ICON_SVG}</span>
+              <span>Enquire on WhatsApp</span>
+            </a>
+            <a href="#packages" onclick="closeModal()"
+               class="inline-flex items-center justify-center px-5 py-3.5 rounded-xl border-2 border-brand-navy/20 hover:border-brand-navy text-brand-navy font-semibold text-sm transition-colors">
+              View Featured Packages
+            </a>
+          </div>
+        </div>
+      `);
+    }
+
+    function openPackageModal(pkgId) {
+      const pkg = FEATURED_PACKAGES.find((p) => p.id === pkgId);
+      if (!pkg) return;
+
+      const waUrl = buildWhatsAppUrl(
+        `Hello ${SITE_CONFIG.companyName}, I am interested in your ${pkg.title} tour package. Please share the itinerary and pricing details.`
+      );
+
+      const destChips = pkg.destinations
+        .map((d) => `<span class="px-3 py-1 rounded-full bg-brand-ivory text-brand-navy text-xs font-semibold border border-brand-sand">${d}</span>`)
+        .join('');
+
+      const itineraryList = pkg.itineraryPlaceholder
+        .map((item) => `<li class="flex items-start gap-2.5 text-sm text-slate-600"><span class="w-1.5 h-1.5 rounded-full bg-brand-gold mt-2 flex-shrink-0"></span><span>${item}</span></li>`)
+        .join('');
+
+      const inclusionsList = pkg.inclusionsPlaceholder
+        .map((item) => `<li class="flex items-start gap-2.5 text-sm text-slate-600"><span class="w-1.5 h-1.5 rounded-full bg-brand-teal mt-2 flex-shrink-0"></span><span>${item}</span></li>`)
+        .join('');
+
+      showModal(`
+        <div class="relative h-56 sm:h-64 overflow-hidden rounded-t-3xl bg-brand-navy">
+          <img src="${pkg.image}" alt="${pkg.title}" class="w-full h-full object-cover"
+               onerror="this.src='https://placehold.co/900x500/1C7293/FFFFFF?text=${encodeURIComponent(pkg.title)}'" />
+          <div class="absolute inset-0 bg-gradient-to-t from-brand-navyDark/85 via-brand-navyDark/20 to-transparent"></div>
+          <div class="absolute bottom-5 left-6 right-12">
+            <span class="inline-block text-[11px] font-bold uppercase tracking-[0.2em] text-brand-goldLight mb-1">Featured Tour Package</span>
+            <h3 id="modal-title" class="font-serif text-2xl sm:text-3xl font-bold text-white">${pkg.title}</h3>
+          </div>
+        </div>
+        <div class="p-6 sm:p-8 space-y-6">
+          <p class="text-slate-600 leading-relaxed">${pkg.overview}</p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 p-4 rounded-2xl bg-brand-ivory border border-brand-sand">
+            <div>
+              <span class="block text-[11px] font-bold uppercase tracking-wider text-slate-500">Duration</span>
+              <span class="text-sm font-semibold text-brand-navy">${pkg.durationPlaceholder}</span>
+            </div>
+            <div class="sm:border-l sm:border-brand-sand sm:pl-4">
+              <span class="block text-[11px] font-bold uppercase tracking-wider text-slate-500">Price</span>
+              <span class="text-sm font-semibold text-brand-navy">${pkg.pricePlaceholder}</span>
+            </div>
+          </div>
+
+          <div>
+            <h4 class="text-xs font-bold uppercase tracking-wider text-brand-teal mb-2.5">Destinations Covered</h4>
+            <div class="flex flex-wrap gap-2">${destChips}</div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+            <div>
+              <h4 class="text-xs font-bold uppercase tracking-wider text-brand-navy mb-2.5">Itinerary Structure</h4>
+              <ul class="space-y-2">${itineraryList}</ul>
+            </div>
+            <div>
+              <h4 class="text-xs font-bold uppercase tracking-wider text-brand-navy mb-2.5">Inclusions (Customizable)</h4>
+              <ul class="space-y-2">${inclusionsList}</ul>
+            </div>
+          </div>
+
+          <div class="pt-2">
+            <a href="${waUrl}" target="_blank" rel="noopener noreferrer"
+               class="w-full inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-xl bg-whatsapp hover:bg-whatsapp-hover text-white font-bold text-sm shadow-lg transition-colors">
+              <span class="w-5 h-5 inline-flex">${WHATSAPP_ICON_SVG}</span>
+              <span>Enquire About ${pkg.title} on WhatsApp</span>
+            </a>
+          </div>
+        </div>
+      `);
+    }
+
+    /**
+     * INTERACTIVE EVENTS & OBSERVERS
+     */
+    function setupInteractions() {
+      // Mobile Drawer Toggle
+      const mobileBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const iconOpen = document.getElementById('menu-icon-open');
+      const iconClose = document.getElementById('menu-icon-close');
+
+      function toggleMobileMenu(forceClose = false) {
+        const isOpen = !mobileMenu.classList.contains('hidden');
+        if (forceClose || isOpen) {
+          mobileMenu.classList.add('hidden');
+          iconOpen.classList.remove('hidden');
+          iconClose.classList.add('hidden');
+          mobileBtn.setAttribute('aria-expanded', 'false');
+        } else {
+          mobileMenu.classList.remove('hidden');
+          iconOpen.classList.add('hidden');
+          iconClose.classList.remove('hidden');
+          mobileBtn.setAttribute('aria-expanded', 'true');
+        }
+      }
+
+      mobileBtn.addEventListener('click', () => toggleMobileMenu());
+      document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+        link.addEventListener('click', () => toggleMobileMenu(true));
+      });
+
+      // Modal Close Handlers
+      document.getElementById('modal-close-btn').addEventListener('click', closeModal);
+      modalBackdrop.addEventListener('click', closeModal);
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
+          closeModal();
+        }
+      });
+
+      // Contact Enquiry Form Handler
+      const form = document.getElementById('enquiry-form');
+      const feedback = document.getElementById('form-feedback');
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const fullName = document.getElementById('fullName').value.trim();
+        const phone = document.getElementById('phone').value.trim();
+        const interest = document.getElementById('interest').value;
+        const travelDate = document.getElementById('travelDate').value.trim() || 'Flexible';
+        const travelers = document.getElementById('travelers').value.trim() || 'Not specified';
+        const message = document.getElementById('message').value.trim() || 'None';
+
+        if (!fullName || !phone) {
+          feedback.className = 'mb-6 p-4 rounded-xl text-sm font-medium bg-red-50 text-red-700 border border-red-200';
+          feedback.textContent = 'Please enter your Full Name and Phone / WhatsApp Number to continue.';
+          feedback.classList.remove('hidden');
+          return;
+        }
+
+        const waMessage = [
+          `Hello ${SITE_CONFIG.companyName}, I would like to submit a travel enquiry:`,
+          `• Name: ${fullName}`,
+          `• Phone: ${phone}`,
+          `• Interested In: ${interest}`,
+          `• Preferred Travel Date/Month: ${travelDate}`,
+          `• Number of Travelers: ${travelers}`,
+          `• Special Requirements: ${message}`
+        ].join('\n');
+
+        const waUrl = buildWhatsAppUrl(waMessage);
+
+        feedback.className = 'mb-6 p-4 rounded-xl text-sm font-medium bg-emerald-50 text-emerald-800 border border-emerald-200';
+        feedback.innerHTML = `Thank you, <strong>${fullName}</strong>! Opening WhatsApp with your enquiry details. If it doesn't open automatically, <a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="underline font-bold">click here to send on WhatsApp</a>.`;
+        feedback.classList.remove('hidden');
+
+        window.open(waUrl, '_blank', 'noopener,noreferrer');
+      });
+
+      // IntersectionObserver for Smooth Fade-Up Reveals
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.1, rootMargin: '0px 0px -40px 0px' }
+      );
+
+      document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+    }
+
+    // Initialize Application
+    document.addEventListener('DOMContentLoaded', () => {
+      renderStaticLinksAndConfig();
+      renderTourThemes();
+      renderFeaturedPackages();
+      renderServices();
+      renderWhyChooseUs();
+      populateEnquiryDropdown();
+      renderLogosAndIcons();
+      setupInteractions();
+    });
+  </script>
+</body>
+</html>
