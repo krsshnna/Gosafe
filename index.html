@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>GO SAFE | Curated India Travel & Holiday Packages — We Care For Your Journey</title>
-  <meta name="description" content="Explore curated India tour packages with GO SAFE. Discover Kashmir, Kerala, Ladakh, Spiti Valley, Rajasthan, Goa, Himachal, Meghalaya, and Andaman. Your Journey, Our Responsibility." />
+  <title>GO SAFE | India Tour Packages &amp; Car Rental Services — We Care For Your Journey</title>
+  <meta name="description" content="Explore customized India tour packages and reliable car &amp; cab rental services with GO SAFE. Kerala, Rajasthan, Himachal, Kashmir, Golden Triangle, Goa, Ladakh &amp; more. Your Journey, Our Responsibility." />
 
   <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -22,12 +22,12 @@
           colors: {
             brand: {
               navy: '#0B3954',
-              navyDark: '#07273B',
+              navyDark: '#072638',
               teal: '#1C7293',
               tealLight: '#2A8C9D',
               amber: '#E5A04D',
               amberLight: '#F2C17D',
-              canvas: '#F8FAFC',
+              canvas: '#F7F9FB',
             },
             whatsapp: {
               DEFAULT: '#25D366',
@@ -40,8 +40,8 @@
           },
           boxShadow: {
             'soft': '0 10px 30px -10px rgba(11, 57, 84, 0.08)',
-            'card-hover': '0 22px 44px -14px rgba(11, 57, 84, 0.16)',
-            'search': '0 20px 50px -12px rgba(7, 39, 59, 0.45)',
+            'card-hover': '0 20px 42px -14px rgba(11, 57, 84, 0.16)',
+            'finder': '0 22px 48px -12px rgba(7, 38, 56, 0.28)',
           }
         }
       }
@@ -49,24 +49,39 @@
   </script>
 
   <style>
-    /* Smooth scroll reveal animation */
+    /* Keep in-page anchor targets clear of the sticky header */
+    section[id] { scroll-margin-top: 5rem; }
+
+    /* Smooth scroll reveal */
     .reveal {
       opacity: 0;
-      transform: translateY(20px);
-      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: translateY(18px);
+      transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .reveal.visible {
       opacity: 1;
       transform: translateY(0);
     }
 
-    /* Hide scrollbar for horizontal strips */
+    /* Hide scrollbar for horizontal filter bars */
     .no-scrollbar::-webkit-scrollbar {
       display: none;
     }
     .no-scrollbar {
       -ms-overflow-style: none;
       scrollbar-width: none;
+    }
+
+    /* Hero Carousel Crossfade */
+    .hero-slide {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.85s ease-in-out;
+    }
+    .hero-slide.active {
+      opacity: 1;
+      pointer-events: auto;
+      z-index: 10;
     }
 
     /* Strict sizing for WhatsApp icons so no SVG ever stretches */
@@ -119,58 +134,93 @@
     .wa-pulse {
       animation: waPulse 2.4s infinite;
     }
-
-    /* Subtle dot pattern for dark sections */
-    .india-grid-pattern {
-      background-image: radial-gradient(rgba(229, 160, 77, 0.14) 1px, transparent 1px),
-                        radial-gradient(rgba(28, 114, 147, 0.16) 1px, transparent 1px);
-      background-size: 28px 28px;
-      background-position: 0 0, 14px 14px;
-    }
   </style>
 </head>
 
 <body class="bg-brand-canvas text-slate-800 font-sans antialiased selection:bg-brand-amber/30 selection:text-brand-navy overflow-x-hidden">
 
   <!-- =====================================================================
-       1. STICKY GLASSMORPHIC NAVIGATION BAR
+       1. TOP UTILITY BAR (SPTL INDIA HOLIDAYS STYLE)
   ====================================================================== -->
-  <header id="navbar" class="fixed top-0 inset-x-0 z-50 transition-all duration-300 bg-brand-navy/85 backdrop-blur-lg border-b border-white/10">
+  <div class="bg-brand-navyDark text-slate-200 border-b border-white/10 text-xs">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-wrap items-center justify-between gap-2">
+      <!-- Left: Phone, Email, Instagram -->
+      <div class="flex flex-wrap items-center gap-x-5 gap-y-1">
+        <a id="top-wa-phone" href="#" target="_blank" rel="noopener noreferrer"
+           class="inline-flex items-center gap-1.5 font-semibold text-white hover:text-brand-amberLight transition-colors">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" class="wa-icon-sm text-whatsapp">
+            <path d="M20.52 3.48A11.86 11.86 0 0012.06 0C5.47 0 .11 5.36.11 11.95c0 2.11.55 4.17 1.6 5.98L0 24l6.25-1.64a11.9 11.9 0 005.81 1.48h.01c6.59 0 11.95-5.36 11.95-11.95 0-3.19-1.24-6.19-3.5-8.41zm-8.46 18.34h-.01a9.9 9.9 0 01-5.05-1.38l-.36-.22-3.71.97.99-3.62-.24-.37a9.89 9.89 0 01-1.52-5.25c0-5.47 4.45-9.92 9.93-9.92 2.65 0 5.14 1.03 7.01 2.91a9.86 9.86 0 012.91 7.01c0 5.47-4.46 9.92-9.95 9.92zm5.44-7.43c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/>
+          </svg>
+          <span class="whitespace-nowrap">+91 8882752599</span>
+        </a>
+        <span class="hidden sm:inline-flex items-center gap-1.5 text-slate-300">
+          <svg width="14" height="14" class="w-3.5 h-3.5 text-brand-amberLight flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+          </svg>
+          <span id="top-email">[your-email@gosafe.com]</span>
+        </span>
+        <span class="hidden md:inline-flex items-center gap-1.5 text-slate-300">
+          <svg width="14" height="14" class="w-3.5 h-3.5 text-brand-amberLight flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+            <path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"></path>
+            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+          </svg>
+          <span id="top-instagram">[@gosafe_official]</span>
+        </span>
+      </div>
+
+      <!-- Right: Quick WhatsApp Enquiry -->
+      <a id="top-wa-cta" href="#" target="_blank" rel="noopener noreferrer"
+         class="inline-flex items-center gap-1.5 font-semibold text-brand-amberLight hover:text-white transition-colors">
+        <span>WhatsApp Enquiry</span>
+        <svg width="14" height="14" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+        </svg>
+      </a>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       2. STICKY MAIN NAVIGATION BAR
+  ====================================================================== -->
+  <header id="navbar" class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200/90 shadow-sm transition-all">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex items-center justify-between h-20">
-        <!-- Left: GO SAFE Emblem + Brand -->
+        <!-- Brand Logo + Tagline -->
         <a href="#home" class="flex items-center gap-3 group focus:outline-none" aria-label="GO SAFE Home">
-          <div class="w-12 h-12 rounded-full bg-white p-0.5 shadow-md ring-2 ring-brand-amber/60 group-hover:ring-brand-amber transition-all flex-shrink-0 flex items-center justify-center overflow-hidden" data-logo-slot="nav"></div>
+          <div class="w-12 h-12 rounded-full bg-white p-0.5 shadow-sm ring-2 ring-brand-navy/15 group-hover:ring-brand-amber transition-all flex-shrink-0 overflow-hidden" data-logo-slot="nav"></div>
           <div class="flex flex-col">
-            <span class="font-serif text-xl font-bold tracking-wider text-white leading-none">GO SAFE</span>
-            <span class="text-[10px] font-semibold tracking-[0.16em] text-brand-amberLight uppercase mt-1">We Care For Your Journey.</span>
+            <span class="font-serif text-xl sm:text-2xl font-bold tracking-wider text-brand-navy leading-none">GO SAFE</span>
+            <span class="text-[10px] font-bold tracking-[0.14em] text-brand-teal uppercase mt-1">We Care For Your Journey.</span>
           </div>
         </a>
 
-        <!-- Center: Desktop Links -->
-        <nav class="hidden lg:flex items-center gap-6 xl:gap-7" aria-label="Primary Navigation">
-          <a href="#regions" class="text-sm font-medium text-white/90 hover:text-brand-amberLight transition-colors">Explore India</a>
-          <a href="#trips" class="text-sm font-medium text-white/90 hover:text-brand-amberLight transition-colors">Curated Trips</a>
-          <a href="#vibes" class="text-sm font-medium text-white/90 hover:text-brand-amberLight transition-colors">Travel Vibes</a>
-          <a href="#custom-trip" class="text-sm font-medium text-white/90 hover:text-brand-amberLight transition-colors">Custom Trip</a>
-          <a href="#services" class="text-sm font-medium text-white/90 hover:text-brand-amberLight transition-colors">Services</a>
-          <a href="#contact" class="text-sm font-medium text-white/90 hover:text-brand-amberLight transition-colors">Contact</a>
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden lg:flex items-center gap-6" aria-label="Primary Navigation">
+          <a href="#home" class="text-sm font-semibold text-brand-navy hover:text-brand-teal transition-colors">Home</a>
+          <a href="#destinations" class="text-sm font-semibold text-slate-700 hover:text-brand-teal transition-colors">Destinations</a>
+          <a href="#packages" class="text-sm font-semibold text-slate-700 hover:text-brand-teal transition-colors">Packages</a>
+          <a href="#themes" class="text-sm font-semibold text-slate-700 hover:text-brand-teal transition-colors">Tour Themes</a>
+          <a href="#car-rental" class="text-sm font-semibold text-slate-700 hover:text-brand-teal transition-colors">Car Rental</a>
+          <a href="#services" class="text-sm font-semibold text-slate-700 hover:text-brand-teal transition-colors">Services</a>
+          <a href="#about" class="text-sm font-semibold text-slate-700 hover:text-brand-teal transition-colors">About Us</a>
+          <a href="#contact" class="text-sm font-semibold text-slate-700 hover:text-brand-teal transition-colors">Contact</a>
         </nav>
 
         <!-- Right: WhatsApp CTA + Mobile Hamburger -->
         <div class="flex items-center gap-3">
           <a id="nav-wa-btn" href="#" target="_blank" rel="noopener noreferrer"
-             class="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-whatsapp hover:bg-whatsapp-hover text-white text-sm font-semibold shadow-md hover:shadow-lg transition-all transform hover:-translate-y-0.5">
+             class="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-whatsapp hover:bg-whatsapp-hover text-white text-sm font-bold shadow-md hover:shadow-lg transition-all transform hover:-translate-y-0.5">
             <span data-wa-icon="sm" class="wa-icon-sm"></span>
             <span class="whitespace-nowrap">WhatsApp Enquiry</span>
           </a>
 
           <button id="mobile-menu-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false"
-                  class="lg:hidden p-2.5 rounded-xl text-white hover:bg-white/10 focus:outline-none focus:ring-2 focus:ring-brand-amber transition-colors">
-            <svg id="menu-icon-open" width="24" height="24" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  class="lg:hidden p-2.5 rounded-xl text-brand-navy hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-brand-teal transition-colors">
+            <svg id="menu-icon-open" width="24" height="24" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
             </svg>
-            <svg id="menu-icon-close" width="24" height="24" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <svg id="menu-icon-close" width="24" height="24" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
             </svg>
           </button>
@@ -178,18 +228,20 @@
       </div>
     </div>
 
-    <!-- Mobile Navigation Drawer -->
-    <div id="mobile-menu" class="hidden lg:hidden bg-brand-navyDark/95 backdrop-blur-xl border-t border-white/10">
-      <nav class="px-4 pt-4 pb-6 space-y-1.5" aria-label="Mobile Navigation">
-        <a href="#regions" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-white hover:bg-white/10 transition-colors">Explore India</a>
-        <a href="#trips" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-white hover:bg-white/10 transition-colors">Curated Trips</a>
-        <a href="#vibes" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-white hover:bg-white/10 transition-colors">Travel Vibes</a>
-        <a href="#custom-trip" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-white hover:bg-white/10 transition-colors">Custom Trip</a>
-        <a href="#services" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-white hover:bg-white/10 transition-colors">Services</a>
-        <a href="#contact" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-white hover:bg-white/10 transition-colors">Contact</a>
+    <!-- Mobile Menu Drawer -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-slate-200 shadow-lg">
+      <nav class="px-4 pt-3 pb-5 space-y-1" aria-label="Mobile Navigation">
+        <a href="#home" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-base font-semibold text-brand-navy hover:bg-brand-canvas">Home</a>
+        <a href="#destinations" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-base font-semibold text-slate-700 hover:bg-brand-canvas">Destinations</a>
+        <a href="#packages" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-base font-semibold text-slate-700 hover:bg-brand-canvas">Packages</a>
+        <a href="#themes" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-base font-semibold text-slate-700 hover:bg-brand-canvas">Tour Themes</a>
+        <a href="#car-rental" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-base font-semibold text-slate-700 hover:bg-brand-canvas">Car Rental</a>
+        <a href="#services" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-base font-semibold text-slate-700 hover:bg-brand-canvas">Services</a>
+        <a href="#about" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-base font-semibold text-slate-700 hover:bg-brand-canvas">About Us</a>
+        <a href="#contact" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-base font-semibold text-slate-700 hover:bg-brand-canvas">Contact</a>
         <div class="pt-3">
           <a id="mobile-wa-btn" href="#" target="_blank" rel="noopener noreferrer"
-             class="flex items-center justify-center gap-2 w-full px-5 py-3.5 rounded-xl bg-whatsapp hover:bg-whatsapp-hover text-white font-semibold shadow-md transition-colors">
+             class="flex items-center justify-center gap-2 w-full px-5 py-3 rounded-xl bg-whatsapp hover:bg-whatsapp-hover text-white font-bold shadow-md transition-colors">
             <span data-wa-icon="md" class="wa-icon-md"></span>
             <span>WhatsApp Enquiry (+91 8882752599)</span>
           </a>
@@ -200,116 +252,110 @@
 
   <main>
     <!-- =====================================================================
-         2. FULL-SCREEN CINEMATIC HERO (GUAVATRIPS DISCOVERY STYLE)
+         3. FULL-WIDTH 3-SLIDE HERO CAROUSEL + OVERLAPPING TRIP FINDER BAR
     ====================================================================== -->
-    <section id="home" class="relative min-h-[92vh] flex items-center justify-center pt-24 pb-16 overflow-hidden">
-      <!-- Background Photography -->
-      <div class="absolute inset-0 z-0">
-        <img
-          src="https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?auto=format&fit=crop&w=2000&q=85"
-          alt="Scenic Indian Himalayas mountain landscape"
-          class="w-full h-full object-cover object-center scale-105"
-          onerror="this.src='https://placehold.co/1920x1080/0B3954/F2C17D?text=GO+SAFE+Explore+India'"
-        />
-        <div class="absolute inset-0 bg-gradient-to-b from-brand-navyDark/85 via-brand-navy/65 to-brand-navyDark/90"></div>
-        <div class="absolute inset-0 bg-gradient-to-r from-brand-navyDark/60 via-transparent to-brand-navyDark/60"></div>
-      </div>
-
-      <!-- Hero Content -->
-      <div class="relative z-10 w-full max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-        <!-- Tagline Pill Badge -->
-        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-brand-amber/40 text-brand-amberLight text-xs sm:text-sm font-semibold tracking-wider uppercase mb-6 reveal">
-          <span class="w-2 h-2 rounded-full bg-brand-amber"></span>
-          <span>100% Curated India Holidays &bull; GO SAFE</span>
+    <section id="home" class="relative">
+      <!-- Carousel Container -->
+      <div class="relative h-[540px] sm:h-[600px] lg:h-[650px] overflow-hidden bg-brand-navyDark">
+        <div id="hero-slides-container" class="relative w-full h-full">
+          <!-- Rendered from HERO_SLIDES -->
         </div>
 
-        <!-- Main Headline -->
-        <h1 class="font-serif text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-white tracking-tight leading-[1.1] mb-5 reveal">
-          Your Journey,<br class="hidden sm:inline" />
-          <span class="text-brand-amberLight">Our Responsibility.</span>
-        </h1>
+        <!-- Prev / Next Arrows -->
+        <button id="hero-prev" type="button" aria-label="Previous slide"
+                class="hidden sm:flex absolute left-4 lg:left-8 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-white/15 hover:bg-brand-amber text-white hover:text-brand-navyDark backdrop-blur-md border border-white/25 items-center justify-center transition-all">
+          <svg width="20" height="20" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+          </svg>
+        </button>
+        <button id="hero-next" type="button" aria-label="Next slide"
+                class="hidden sm:flex absolute right-4 lg:right-8 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-white/15 hover:bg-brand-amber text-white hover:text-brand-navyDark backdrop-blur-md border border-white/25 items-center justify-center transition-all">
+          <svg width="20" height="20" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+          </svg>
+        </button>
 
-        <!-- Subtitle -->
-        <p class="max-w-2xl mx-auto text-base sm:text-lg md:text-xl text-slate-200 leading-relaxed mb-9 reveal">
-          Discover India's mountains, beaches, heritage cities, and hidden valleys with thoughtfully planned holidays by GO SAFE.
-        </p>
+        <!-- Slide Dots -->
+        <div id="hero-dots" class="absolute bottom-20 sm:bottom-24 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2.5">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
 
-        <!-- Search-First Discovery Bar -->
-        <form id="hero-search-form" class="max-w-3xl mx-auto bg-white rounded-2xl sm:rounded-full p-2 shadow-search border border-white/20 flex flex-col sm:flex-row items-stretch sm:items-center gap-2 mb-6 reveal">
-          <div class="flex items-center gap-3 flex-1 px-4 py-2.5 sm:py-2">
-            <svg width="20" height="20" class="w-5 h-5 text-brand-teal flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 1010.5 18a7.5 7.5 0 006.15-3.35z" />
-            </svg>
-            <input
-              id="hero-search-input"
-              type="text"
-              placeholder="Search Kashmir, Kerala, Ladakh, Spiti, Goa, Rajasthan..."
-              aria-label="Search Indian destinations or packages"
-              class="w-full bg-transparent text-brand-navy placeholder:text-slate-400 text-sm sm:text-base font-medium focus:outline-none"
-            />
+      <!-- Overlapping Floating Trip Finder Bar (Signature sptlindiaholidays.com style) -->
+      <div class="relative z-30 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 -mt-14 sm:-mt-16">
+        <form id="trip-finder-form"
+              class="bg-white rounded-2xl sm:rounded-3xl p-4 sm:p-6 shadow-finder border border-slate-200/90 grid grid-cols-1 md:grid-cols-12 gap-4 items-end">
+          <div class="md:col-span-5">
+            <label for="finder-destination" class="block text-xs font-bold uppercase tracking-wider text-brand-navy mb-1.5">Destination</label>
+            <select id="finder-destination"
+                    class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-brand-canvas text-sm font-semibold text-brand-navy focus:outline-none focus:ring-2 focus:ring-brand-teal/40 focus:border-brand-teal">
+              <option value="All">All India Destinations</option>
+              <!-- Populated dynamically -->
+            </select>
           </div>
-          <button type="submit"
-                  class="px-7 py-3.5 rounded-xl sm:rounded-full bg-brand-navy hover:bg-brand-teal text-white font-bold text-sm sm:text-base shadow-md transition-colors whitespace-nowrap">
-            Search Trips
-          </button>
+          <div class="md:col-span-4">
+            <label for="finder-theme" class="block text-xs font-bold uppercase tracking-wider text-brand-navy mb-1.5">Trip Type / Theme</label>
+            <select id="finder-theme"
+                    class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-brand-canvas text-sm font-semibold text-brand-navy focus:outline-none focus:ring-2 focus:ring-brand-teal/40 focus:border-brand-teal">
+              <option value="All">All Trip Themes</option>
+              <!-- Populated dynamically -->
+            </select>
+          </div>
+          <div class="md:col-span-3">
+            <button type="submit"
+                    class="w-full px-6 py-3.5 rounded-xl bg-brand-navy hover:bg-brand-teal text-white font-bold text-sm shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2">
+              <svg width="18" height="18" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 1010.5 18a7.5 7.5 0 006.15-3.35z" />
+              </svg>
+              <span>Search Packages</span>
+            </button>
+          </div>
         </form>
-
-        <!-- Quick-Pick Popular Indian Destination Chips -->
-        <div class="max-w-3xl mx-auto flex flex-wrap items-center justify-center gap-2 reveal">
-          <span class="text-xs font-semibold text-slate-300 mr-1">Popular in India:</span>
-          <div id="hero-quick-chips" class="flex flex-wrap items-center justify-center gap-2">
-            <!-- Rendered by JS -->
-          </div>
-        </div>
       </div>
     </section>
 
     <!-- =====================================================================
-         3. EXPLORE INDIA BY REGION (VISUAL DESTINATION STRIP)
+         4. POPULAR INDIAN DESTINATIONS GRID
     ====================================================================== -->
-    <section id="regions" class="py-16 sm:py-20 bg-white border-b border-slate-200/80">
+    <section id="destinations" class="pt-16 pb-20 sm:pt-20 sm:pb-24 bg-brand-canvas">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10 reveal">
-          <div>
-            <span class="inline-block text-xs font-bold tracking-[0.2em] uppercase text-brand-teal mb-2">Discover Incredible India</span>
-            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-brand-navy">Explore India by Region</h2>
-          </div>
-          <p class="text-sm text-slate-500 max-w-md">
-            Tap any region to filter our curated India itineraries across mountains, backwaters, deserts, islands, and sacred trails.
+        <div class="max-w-3xl mx-auto text-center mb-12 reveal">
+          <span class="inline-block text-xs font-bold tracking-[0.2em] uppercase text-brand-teal mb-2">Discover Incredible India</span>
+          <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-brand-navy mb-3">Explore Top Destinations Across India</h2>
+          <p class="text-slate-600 text-base">
+            Select any destination below to filter our curated holiday packages and customizable itineraries.
           </p>
         </div>
 
-        <!-- Horizontal Scrollable on Mobile / 6-Column Grid on Desktop -->
-        <div id="regions-grid" class="flex lg:grid lg:grid-cols-6 gap-4 overflow-x-auto no-scrollbar pb-2 snap-x snap-mandatory">
-          <!-- Rendered from INDIA_REGIONS -->
+        <div id="destinations-grid" class="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6">
+          <!-- Rendered from DESTINATIONS -->
         </div>
       </div>
     </section>
 
     <!-- =====================================================================
-         4. CURATED INDIA TOUR PACKAGES (INTERACTIVE FILTERABLE GRID)
+         5. FEATURED & POPULAR TOUR PACKAGES (WP TRAVEL ENGINE / SPTL STYLE)
     ====================================================================== -->
-    <section id="trips" class="py-20 sm:py-24 bg-brand-canvas">
+    <section id="packages" class="py-20 sm:py-24 bg-white border-y border-slate-200/80">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <!-- Section Header -->
         <div class="max-w-3xl mx-auto text-center mb-10 reveal">
-          <span class="inline-block text-xs font-bold tracking-[0.2em] uppercase text-brand-amber mb-2">India-Only Handpicked Circuits</span>
-          <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-brand-navy mb-3">Curated India Tour Packages</h2>
-          <p class="text-slate-600 text-base sm:text-lg">
-            Every itinerary is flexible and customizable to your dates, group size, and comfort preferences.
+          <span class="inline-block text-xs font-bold tracking-[0.2em] uppercase text-brand-amber mb-2">Handcrafted India Holidays</span>
+          <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-brand-navy mb-3">Featured &amp; Popular Tour Packages</h2>
+          <p class="text-slate-600 text-base">
+            Every package is flexible and can be tailored to your dates, hotel preference, and group size.
           </p>
         </div>
 
-        <!-- Category Filter Pills -->
-        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-3 mb-6 justify-start lg:justify-center reveal" id="category-filters">
+        <!-- Filter Tabs -->
+        <div id="package-filter-tabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-3 mb-6 justify-start lg:justify-center reveal">
           <!-- Rendered by JS -->
         </div>
 
-        <!-- Active Search/Filter Status Bar -->
-        <div id="filter-status-bar" class="flex flex-wrap items-center justify-between gap-3 mb-8 px-4 py-3 rounded-2xl bg-white border border-slate-200/80 shadow-sm">
-          <p id="results-counter" class="text-sm font-semibold text-brand-navy">Showing all 12 curated India packages</p>
-          <button id="reset-filters-btn" type="button"
-                  class="hidden inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-brand-navy/10 hover:bg-brand-navy text-brand-navy hover:text-white text-xs font-bold transition-colors">
+        <!-- Active Filter Status Bar -->
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-8 px-4 py-3 rounded-2xl bg-brand-canvas border border-slate-200/80">
+          <p id="packages-count-label" class="text-sm font-semibold text-brand-navy">Showing all 9 India tour packages</p>
+          <button id="reset-packages-btn" type="button"
+                  class="hidden inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-brand-navy text-white hover:bg-brand-teal text-xs font-bold transition-colors">
             <span>Reset Filters</span>
             <svg width="14" height="14" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
@@ -319,29 +365,24 @@
 
         <!-- Packages Grid -->
         <div id="packages-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
-          <!-- Rendered from INDIA_PACKAGES -->
+          <!-- Rendered from TOUR_PACKAGES -->
         </div>
 
-        <!-- Empty State when no matches -->
-        <div id="empty-packages-state" class="hidden text-center py-16 px-6 bg-white rounded-3xl border border-slate-200 shadow-soft">
-          <div class="w-14 h-14 rounded-2xl bg-brand-navy/10 text-brand-navy flex items-center justify-center mx-auto mb-4">
-            <svg width="28" height="28" class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 1010.5 18a7.5 7.5 0 006.15-3.35z" />
-            </svg>
-          </div>
-          <h3 class="font-serif text-2xl font-bold text-brand-navy mb-2">Looking for a custom Indian destination?</h3>
-          <p class="text-slate-600 max-w-md mx-auto mb-6 text-sm">
-            We couldn't find an exact match in the current filter, but we design custom trips across all of India!
+        <!-- Empty State -->
+        <div id="packages-empty" class="hidden text-center py-14 px-6 rounded-3xl bg-brand-canvas border border-slate-200">
+          <h3 class="font-serif text-2xl font-bold text-brand-navy mb-2">Want a custom itinerary for this selection?</h3>
+          <p class="text-sm text-slate-600 max-w-md mx-auto mb-6">
+            No preset package matched this exact combination, but GO SAFE designs custom trips across all of India.
           </p>
           <div class="flex flex-wrap items-center justify-center gap-3">
-            <button type="button" onclick="resetAllFilters()"
-                    class="px-5 py-2.5 rounded-full border-2 border-brand-navy text-brand-navy hover:bg-brand-navy hover:text-white font-semibold text-sm transition-colors">
-              Show All 12 Packages
+            <button type="button" onclick="resetPackageFilters()"
+                    class="px-5 py-2.5 rounded-full border-2 border-brand-navy text-brand-navy hover:bg-brand-navy hover:text-white font-bold text-sm transition-colors">
+              View All Packages
             </button>
-            <a id="empty-state-wa-btn" href="#" target="_blank" rel="noopener noreferrer"
-               class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-whatsapp hover:bg-whatsapp-hover text-white font-semibold text-sm transition-colors">
+            <a id="empty-wa-btn" href="#" target="_blank" rel="noopener noreferrer"
+               class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-whatsapp hover:bg-whatsapp-hover text-white font-bold text-sm transition-colors">
               <span data-wa-icon="sm" class="wa-icon-sm"></span>
-              <span>Ask on WhatsApp</span>
+              <span>Enquire on WhatsApp</span>
             </a>
           </div>
         </div>
@@ -349,15 +390,34 @@
     </section>
 
     <!-- =====================================================================
-         5. TRAVEL VIBES / TOUR THEMES BENTO GRID
+         6. PREMIUM CAR & CAB RENTAL SERVICES (SIGNATURE SPTL SECTION)
     ====================================================================== -->
-    <section id="vibes" class="py-20 sm:py-24 bg-white border-y border-slate-200/80">
+    <section id="car-rental" class="py-20 sm:py-24 bg-brand-canvas">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="max-w-3xl mx-auto text-center mb-14 reveal">
-          <span class="inline-block text-xs font-bold tracking-[0.2em] uppercase text-brand-teal mb-2">Pick Your Holiday Vibe</span>
-          <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-brand-navy mb-3">Travel Vibes &amp; Tour Themes</h2>
-          <p class="text-slate-600 text-base sm:text-lg">
-            Whether you crave high-altitude adventures, coastal relaxation, family bonding, or sacred retreats, explore India your way.
+          <span class="inline-block text-xs font-bold tracking-[0.2em] uppercase text-brand-teal mb-2">Outstation &amp; Sightseeing Fleet</span>
+          <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-brand-navy mb-3">Premium Car &amp; Cab Rental Services</h2>
+          <p class="text-slate-600 text-base">
+            Clean, air-conditioned vehicles with experienced, courteous chauffeurs for outstation holidays, airport transfers, and sightseeing across India.
+          </p>
+        </div>
+
+        <div id="fleet-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <!-- Rendered from FLEET_VEHICLES -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         7. BROWSE BY TRIP TYPES / TOUR THEMES (ALL 8 GO SAFE THEMES)
+    ====================================================================== -->
+    <section id="themes" class="py-20 sm:py-24 bg-white border-y border-slate-200/80">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl mx-auto text-center mb-14 reveal">
+          <span class="inline-block text-xs font-bold tracking-[0.2em] uppercase text-brand-amber mb-2">Holiday Styles</span>
+          <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-brand-navy mb-3">Browse by Trip Types &amp; Tour Themes</h2>
+          <p class="text-slate-600 text-base">
+            Choose the travel style that matches your ideal getaway—from mountain retreats and coastal holidays to sacred yatras and luxury escapes.
           </p>
         </div>
 
@@ -368,144 +428,19 @@
     </section>
 
     <!-- =====================================================================
-         6. INTERACTIVE "BUILD YOUR CUSTOM INDIA TRIP" BANNER
+         8. ABOUT GO SAFE & WHY CHOOSE GO SAFE
     ====================================================================== -->
-    <section id="custom-trip" class="relative py-20 sm:py-24 bg-brand-navy text-white overflow-hidden">
-      <div class="absolute inset-0 india-grid-pattern opacity-90"></div>
-      <div class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-brand-teal/20 blur-3xl"></div>
-      <div class="absolute -bottom-24 -left-24 w-96 h-96 rounded-full bg-brand-amber/15 blur-3xl"></div>
-
-      <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-          <!-- Left Copy -->
-          <div class="lg:col-span-5 reveal">
-            <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-brand-amber/40 text-brand-amberLight text-xs font-bold uppercase tracking-wider mb-5">
-              Bespoke India Planning
-            </span>
-            <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-white leading-tight mb-4">
-              Build Your Custom <span class="text-brand-amberLight">India Trip</span>
-            </h2>
-            <p class="text-slate-300 text-base leading-relaxed mb-6">
-              Tell us where in India you want to go, who you are traveling with, and when. Our travel planner will send a tailored itinerary and quote directly on WhatsApp.
-            </p>
-            <ul class="space-y-2.5 text-sm text-slate-200">
-              <li class="flex items-center gap-2.5">
-                <span class="w-2 h-2 rounded-full bg-brand-amber"></span>
-                <span>100% Flexible Dates &amp; Route Customization</span>
-              </li>
-              <li class="flex items-center gap-2.5">
-                <span class="w-2 h-2 rounded-full bg-brand-amber"></span>
-                <span>Handpicked Stays, Private Cabs &amp; Houseboats</span>
-              </li>
-              <li class="flex items-center gap-2.5">
-                <span class="w-2 h-2 rounded-full bg-brand-amber"></span>
-                <span>Direct Assistance on WhatsApp (+91 8882752599)</span>
-              </li>
-            </ul>
-          </div>
-
-          <!-- Right Interactive Widget -->
-          <div class="lg:col-span-7 reveal">
-            <form id="custom-trip-form" class="bg-white text-slate-800 rounded-3xl p-6 sm:p-8 shadow-2xl border border-white/10 space-y-5">
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div>
-                  <label for="ct-destination" class="block text-xs font-bold uppercase tracking-wider text-brand-navy mb-1.5">Destination in India</label>
-                  <input id="ct-destination" type="text" required placeholder="e.g., Kashmir, Kerala, Ladakh, Goa"
-                         class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-brand-canvas text-sm font-medium focus:outline-none focus:ring-2 focus:ring-brand-teal/40 focus:border-brand-teal" />
-                </div>
-                <div>
-                  <label for="ct-style" class="block text-xs font-bold uppercase tracking-wider text-brand-navy mb-1.5">Travel Style</label>
-                  <select id="ct-style"
-                          class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-brand-canvas text-sm font-medium focus:outline-none focus:ring-2 focus:ring-brand-teal/40 focus:border-brand-teal">
-                    <option value="Family">Family Holiday</option>
-                    <option value="Honeymoon">Honeymoon / Couple</option>
-                    <option value="Friends">Friends / Group</option>
-                    <option value="Solo">Solo Exploration</option>
-                    <option value="Spiritual">Spiritual / Yatra</option>
-                    <option value="Luxury">Luxury &amp; Premium</option>
-                  </select>
-                </div>
-              </div>
-
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div>
-                  <label for="ct-month" class="block text-xs font-bold uppercase tracking-wider text-brand-navy mb-1.5">Preferred Month</label>
-                  <input id="ct-month" type="text" placeholder="e.g., March, October, Flexible"
-                         class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-brand-canvas text-sm font-medium focus:outline-none focus:ring-2 focus:ring-brand-teal/40 focus:border-brand-teal" />
-                </div>
-                <div>
-                  <label for="ct-travelers" class="block text-xs font-bold uppercase tracking-wider text-brand-navy mb-1.5">Number of Travelers</label>
-                  <input id="ct-travelers" type="number" min="1" value="2"
-                         class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-brand-canvas text-sm font-medium focus:outline-none focus:ring-2 focus:ring-brand-teal/40 focus:border-brand-teal" />
-                </div>
-              </div>
-
-              <div id="custom-trip-feedback" class="hidden p-3.5 rounded-xl text-xs font-semibold"></div>
-
-              <button type="submit"
-                      class="w-full inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-xl bg-whatsapp hover:bg-whatsapp-hover text-white font-bold text-sm sm:text-base shadow-lg hover:shadow-xl transition-all transform hover:-translate-y-0.5">
-                <span data-wa-icon="md" class="wa-icon-md"></span>
-                <span>Get Custom Quote on WhatsApp</span>
-              </button>
-            </form>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- =====================================================================
-         7. OUR TRAVEL SERVICES & WHY CHOOSE GO SAFE
-    ====================================================================== -->
-    <section id="services" class="py-20 sm:py-24 bg-brand-canvas">
+    <section id="about" class="py-20 sm:py-24 bg-brand-canvas">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <!-- Services -->
-        <div class="max-w-3xl mx-auto text-center mb-14 reveal">
-          <span class="inline-block text-xs font-bold tracking-[0.2em] uppercase text-brand-teal mb-2">End-to-End Travel Care</span>
-          <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-brand-navy mb-3">Our Travel Services</h2>
-          <p class="text-slate-600 text-base sm:text-lg">
-            Complete domestic travel arrangements designed for comfort, convenience, and peace of mind.
-          </p>
-        </div>
-
-        <div id="services-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 mb-20">
-          <!-- Rendered from SERVICES -->
-        </div>
-
-        <!-- Why Choose GO SAFE -->
-        <div class="bg-brand-navy rounded-3xl p-8 sm:p-12 text-white relative overflow-hidden reveal">
-          <div class="absolute top-0 right-0 w-72 h-72 bg-brand-teal/20 rounded-full blur-3xl -translate-y-1/2 translate-x-1/3"></div>
-          <div class="relative z-10">
-            <div class="max-w-2xl mb-10">
-              <span class="inline-block text-xs font-bold tracking-[0.2em] uppercase text-brand-amberLight mb-2">Our Promise</span>
-              <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white mb-3">Why Choose GO SAFE?</h2>
-              <p class="text-slate-300 text-sm sm:text-base">
-                Thoughtful itineraries, reliable local arrangements, and responsive support from planning until you return home.
-              </p>
-            </div>
-            <div id="why-us-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5">
-              <!-- Rendered from WHY_CHOOSE -->
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- =====================================================================
-         8. ABOUT GO SAFE & MORE DESTINATIONS COMING SOON
-    ====================================================================== -->
-    <section id="about" class="py-20 sm:py-24 bg-white border-t border-slate-200/80">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Two-Column About -->
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center mb-16">
-          <!-- Visual -->
           <div class="lg:col-span-5 relative reveal">
-            <div class="rounded-3xl overflow-hidden shadow-xl border-4 border-brand-canvas">
-              <img
-                src="https://images.unsplash.com/photo-1593693397690-362cb9666fc2?auto=format&fit=crop&w=1000&q=85"
-                alt="Serene Kerala backwaters houseboat journey"
-                loading="lazy"
-                class="w-full h-[380px] sm:h-[430px] object-cover"
-                onerror="this.src='https://placehold.co/800x900/1C7293/FFFFFF?text=GO+SAFE+India'"
-              />
+            <div class="rounded-3xl overflow-hidden shadow-xl border-4 border-white">
+              <img src="https://images.unsplash.com/photo-1593693397690-362cb9666fc2?auto=format&fit=crop&w=1000&q=85"
+                   alt="Serene Kerala backwaters houseboat experience"
+                   loading="lazy"
+                   class="w-full h-[380px] sm:h-[430px] object-cover"
+                   onerror="this.src='https://placehold.co/800x900/0B3954/F2C17D?text=GO+SAFE+India'" />
             </div>
             <div class="absolute -bottom-5 right-4 sm:right-6 bg-white rounded-2xl p-3.5 shadow-xl border border-slate-200 flex items-center gap-3">
               <div class="w-12 h-12 rounded-full flex-shrink-0 overflow-hidden" data-logo-slot="about"></div>
@@ -516,7 +451,6 @@
             </div>
           </div>
 
-          <!-- Story Copy -->
           <div class="lg:col-span-7 pt-4 lg:pt-0 reveal">
             <span class="inline-block text-xs font-bold tracking-[0.2em] uppercase text-brand-teal mb-2">About GO SAFE</span>
             <h2 id="about-heading" class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-brand-navy leading-tight mb-6">
@@ -528,17 +462,59 @@
           </div>
         </div>
 
-        <!-- More Destinations Coming Soon Banner -->
-        <div class="rounded-3xl bg-gradient-to-r from-brand-navy via-brand-navyDark to-brand-teal p-8 sm:p-10 text-white flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 shadow-xl reveal">
+        <!-- Why Choose GO SAFE (5 Pillars) -->
+        <div class="bg-brand-navy rounded-3xl p-8 sm:p-12 text-white relative overflow-hidden reveal">
+          <div class="absolute top-0 right-0 w-80 h-80 bg-brand-teal/20 rounded-full blur-3xl -translate-y-1/2 translate-x-1/3"></div>
+          <div class="relative z-10">
+            <div class="max-w-2xl mb-10">
+              <span class="inline-block text-xs font-bold tracking-[0.2em] uppercase text-brand-amberLight mb-2">Our Commitment</span>
+              <h3 class="font-serif text-3xl sm:text-4xl font-bold text-white mb-2">Why Choose GO SAFE?</h3>
+              <p class="text-slate-300 text-sm sm:text-base">
+                Dependable planning, comfortable stays, reliable vehicles, and attentive support for every traveler.
+              </p>
+            </div>
+            <div id="why-choose-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5">
+              <!-- Rendered from WHY_CHOOSE_ITEMS -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         9. OUR TRAVEL SERVICES (7 SERVICE CARDS)
+    ====================================================================== -->
+    <section id="services" class="py-20 sm:py-24 bg-white border-t border-slate-200/80">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl mx-auto text-center mb-14 reveal">
+          <span class="inline-block text-xs font-bold tracking-[0.2em] uppercase text-brand-teal mb-2">Complete Travel Assistance</span>
+          <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-brand-navy mb-3">Our Travel Services</h2>
+          <p class="text-slate-600 text-base">
+            From complete holiday packages to standalone hotel, cab, and houseboat arrangements across India.
+          </p>
+        </div>
+
+        <div id="services-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+          <!-- Rendered from TRAVEL_SERVICES -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         10. MORE DESTINATIONS COMING SOON BANNER
+    ====================================================================== -->
+    <section class="py-14 bg-brand-canvas">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="rounded-3xl bg-gradient-to-r from-brand-navyDark via-brand-navy to-brand-teal p-8 sm:p-12 text-white flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 shadow-xl reveal">
           <div class="max-w-2xl">
-            <span class="inline-block text-xs font-bold uppercase tracking-[0.2em] text-brand-amberLight mb-2">Expanding Across India</span>
-            <h3 class="font-serif text-2xl sm:text-3xl font-bold mb-2">More Destinations. More Memories. Coming Soon!</h3>
-            <p class="text-slate-200 text-sm sm:text-base">
-              We are continuously expanding our travel experiences across India. Stay connected with GO SAFE as we bring you more exciting destinations and holiday packages.
+            <span class="inline-block text-xs font-bold uppercase tracking-[0.2em] text-brand-amberLight mb-2">Growing Across India</span>
+            <h2 class="font-serif text-2xl sm:text-3xl lg:text-4xl font-bold mb-3">More Destinations. More Memories. Coming Soon!</h2>
+            <p class="text-slate-200 text-sm sm:text-base leading-relaxed">
+              We are continuously expanding our travel experiences. Stay connected with GO SAFE as we bring you more exciting destinations and holiday packages.
             </p>
           </div>
           <a id="coming-soon-wa-btn" href="#" target="_blank" rel="noopener noreferrer"
-             class="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-whatsapp hover:bg-whatsapp-hover text-white font-bold text-sm shadow-lg transition-colors whitespace-nowrap flex-shrink-0">
+             class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full bg-whatsapp hover:bg-whatsapp-hover text-white font-bold text-sm shadow-lg transition-colors max-w-full text-center">
             <span data-wa-icon="md" class="wa-icon-md"></span>
             <span>Stay Connected on WhatsApp</span>
           </a>
@@ -547,39 +523,20 @@
     </section>
 
     <!-- =====================================================================
-         9. HELPFUL INDIA TRAVEL FAQ ACCORDION
-    ====================================================================== -->
-    <section id="faq" class="py-20 sm:py-24 bg-brand-canvas border-t border-slate-200/80">
-      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center mb-12 reveal">
-          <span class="inline-block text-xs font-bold tracking-[0.2em] uppercase text-brand-teal mb-2">Good To Know</span>
-          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-brand-navy mb-3">Frequently Asked Questions</h2>
-          <p class="text-slate-600 text-sm sm:text-base">
-            Quick answers on how we plan, customize, and assist your Indian holidays.
-          </p>
-        </div>
-
-        <div id="faq-list" class="space-y-3.5 reveal">
-          <!-- Rendered from FAQS -->
-        </div>
-      </div>
-    </section>
-
-    <!-- =====================================================================
-         10. CONTACT US SECTION
+         11. CONTACT US & QUICK TRIP ENQUIRY SECTION
     ====================================================================== -->
     <section id="contact" class="py-20 sm:py-24 bg-white border-t border-slate-200/80">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="max-w-3xl mx-auto text-center mb-14 reveal">
-          <span class="inline-block text-xs font-bold tracking-[0.2em] uppercase text-brand-amber mb-2">Start Planning</span>
-          <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-brand-navy mb-3">Contact GO SAFE</h2>
-          <p class="text-slate-600 text-base sm:text-lg">
-            Reach out directly on WhatsApp or send your enquiry below to receive a customized itinerary and quote.
+          <span class="inline-block text-xs font-bold tracking-[0.2em] uppercase text-brand-amber mb-2">Plan Your Holiday</span>
+          <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-brand-navy mb-3">Contact Us &amp; Quick Trip Enquiry</h2>
+          <p class="text-slate-600 text-base">
+            Connect directly on WhatsApp or fill out the enquiry form below to receive a customized itinerary and quote.
           </p>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-          <!-- Left: Contact Details -->
+          <!-- Left: Direct Contact Cards -->
           <div class="lg:col-span-5 space-y-4 reveal">
             <a id="contact-wa-card" href="#" target="_blank" rel="noopener noreferrer"
                class="group flex items-start gap-4 p-6 rounded-2xl bg-brand-canvas border border-slate-200 hover:border-whatsapp/60 hover:shadow-soft transition-all">
@@ -589,7 +546,7 @@
               <div>
                 <p class="text-xs font-bold uppercase tracking-wider text-whatsapp mb-1">Official WhatsApp</p>
                 <p id="contact-wa-number" class="font-serif text-xl font-bold text-brand-navy">+91 8882752599</p>
-                <p class="text-xs text-slate-500 mt-1">Tap to chat directly with our India travel desk.</p>
+                <p class="text-xs text-slate-500 mt-1">Tap to start a WhatsApp chat with GO SAFE.</p>
               </div>
             </a>
 
@@ -620,10 +577,10 @@
             </div>
           </div>
 
-          <!-- Right: Enquiry Form -->
+          <!-- Right: Interactive Trip Enquiry Form -->
           <div class="lg:col-span-7 bg-brand-canvas rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-soft reveal">
-            <h3 class="font-serif text-2xl font-bold text-brand-navy mb-1.5">Send a Trip Enquiry</h3>
-            <p class="text-sm text-slate-500 mb-6">Submit your details below to open a pre-filled WhatsApp conversation with GO SAFE.</p>
+            <h3 class="font-serif text-2xl font-bold text-brand-navy mb-1.5">Request a Customized Quote</h3>
+            <p class="text-sm text-slate-500 mb-6">Fill in your trip details to open a neat, pre-filled WhatsApp enquiry with GO SAFE.</p>
 
             <div id="contact-form-feedback" class="hidden mb-5 p-4 rounded-xl text-sm font-medium"></div>
 
@@ -643,22 +600,43 @@
 
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label for="cf-package" class="block text-xs font-bold uppercase tracking-wider text-brand-navy mb-1.5">Interested Package / Theme</label>
-                  <select id="cf-package"
+                  <label for="cf-destination" class="block text-xs font-bold uppercase tracking-wider text-brand-navy mb-1.5">Destination</label>
+                  <select id="cf-destination"
                           class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-brand-teal/40 focus:border-brand-teal">
+                    <option value="Custom India Destination">Custom India Destination</option>
                     <!-- Populated dynamically -->
                   </select>
                 </div>
                 <div>
-                  <label for="cf-date" class="block text-xs font-bold uppercase tracking-wider text-brand-navy mb-1.5">Preferred Travel Month</label>
-                  <input id="cf-date" type="text" placeholder="e.g., Next Month / Flexible"
+                  <label for="cf-type" class="block text-xs font-bold uppercase tracking-wider text-brand-navy mb-1.5">Trip Type</label>
+                  <select id="cf-type"
+                          class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-brand-teal/40 focus:border-brand-teal">
+                    <option value="Tour Package">Tour Package</option>
+                    <option value="Car / Cab Rental">Car / Cab Rental</option>
+                    <option value="Family Holiday">Family Holiday</option>
+                    <option value="Honeymoon Package">Honeymoon Package</option>
+                    <option value="Spiritual Tour">Spiritual Tour</option>
+                    <option value="Weekend Getaway">Weekend Getaway</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="cf-month" class="block text-xs font-bold uppercase tracking-wider text-brand-navy mb-1.5">Travel Month</label>
+                  <input id="cf-month" type="text" placeholder="e.g., Next Month / Flexible"
+                         class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-brand-teal/40 focus:border-brand-teal" />
+                </div>
+                <div>
+                  <label for="cf-travelers" class="block text-xs font-bold uppercase tracking-wider text-brand-navy mb-1.5">Travelers</label>
+                  <input id="cf-travelers" type="number" min="1" value="2"
                          class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-brand-teal/40 focus:border-brand-teal" />
                 </div>
               </div>
 
               <div>
                 <label for="cf-message" class="block text-xs font-bold uppercase tracking-wider text-brand-navy mb-1.5">Message / Requirements</label>
-                <textarea id="cf-message" rows="3" placeholder="Tell us about your group size, preferred destinations, or hotel preferences..."
+                <textarea id="cf-message" rows="3" placeholder="Share preferred hotel category, cab type, or special requests..."
                           class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-brand-teal/40 focus:border-brand-teal resize-none"></textarea>
               </div>
 
@@ -675,12 +653,12 @@
   </main>
 
   <!-- =====================================================================
-       11. RESPONSIVE 4-COLUMN FOOTER
+       12. MULTI-COLUMN FOOTER ("CONNECT WITH US")
   ====================================================================== -->
   <footer class="bg-brand-navyDark text-slate-300 border-t border-white/10">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10">
-        <!-- Col 1: Brand + Logo -->
+        <!-- Col 1: Brand & Logo -->
         <div class="lg:col-span-4 space-y-4">
           <a href="#home" class="inline-flex items-center gap-3">
             <div class="w-14 h-14 rounded-full bg-white p-0.5 shadow-md ring-2 ring-brand-amber/50 flex-shrink-0 overflow-hidden" data-logo-slot="footer"></div>
@@ -690,28 +668,28 @@
             </div>
           </a>
           <p class="text-sm text-slate-400 leading-relaxed max-w-sm">
-            Your Journey, Our Responsibility. Curated India holidays, customized itineraries, comfortable stays, and dependable travel assistance.
+            Your Journey, Our Responsibility. Customized India tour packages, reliable car &amp; cab rentals, comfortable hotels, and dedicated travel assistance.
           </p>
         </div>
 
-        <!-- Col 2: Quick Links -->
-        <div class="lg:col-span-2">
-          <h4 class="font-serif text-lg font-semibold text-white mb-4">Quick Links</h4>
-          <ul class="space-y-2.5 text-sm">
-            <li><a href="#regions" class="hover:text-brand-amberLight transition-colors">Explore India</a></li>
-            <li><a href="#trips" class="hover:text-brand-amberLight transition-colors">Curated Trips</a></li>
-            <li><a href="#vibes" class="hover:text-brand-amberLight transition-colors">Travel Vibes</a></li>
-            <li><a href="#custom-trip" class="hover:text-brand-amberLight transition-colors">Custom Trip</a></li>
-            <li><a href="#services" class="hover:text-brand-amberLight transition-colors">Services</a></li>
-            <li><a href="#contact" class="hover:text-brand-amberLight transition-colors">Contact Us</a></li>
+        <!-- Col 2: Popular Destinations -->
+        <div class="lg:col-span-3">
+          <h4 class="font-serif text-lg font-semibold text-white mb-4">Popular Destinations</h4>
+          <ul id="footer-destinations-list" class="space-y-2.5 text-sm">
+            <!-- Populated from DESTINATIONS -->
           </ul>
         </div>
 
-        <!-- Col 3: Popular India Regions -->
-        <div class="lg:col-span-3">
-          <h4 class="font-serif text-lg font-semibold text-white mb-4">Popular India Regions</h4>
-          <ul id="footer-regions-list" class="space-y-2.5 text-sm">
-            <!-- Populated from INDIA_REGIONS -->
+        <!-- Col 3: Quick Links & Services -->
+        <div class="lg:col-span-2">
+          <h4 class="font-serif text-lg font-semibold text-white mb-4">Quick Links</h4>
+          <ul class="space-y-2.5 text-sm">
+            <li><a href="#home" class="hover:text-brand-amberLight transition-colors">Home</a></li>
+            <li><a href="#packages" class="hover:text-brand-amberLight transition-colors">Tour Packages</a></li>
+            <li><a href="#car-rental" class="hover:text-brand-amberLight transition-colors">Car Rental</a></li>
+            <li><a href="#themes" class="hover:text-brand-amberLight transition-colors">Tour Themes</a></li>
+            <li><a href="#services" class="hover:text-brand-amberLight transition-colors">Travel Services</a></li>
+            <li><a href="#about" class="hover:text-brand-amberLight transition-colors">About Us</a></li>
           </ul>
         </div>
 
@@ -764,7 +742,7 @@
   </div>
 
   <!-- =====================================================================
-       INTERACTIVE PACKAGE DETAIL MODAL
+       PACKAGE DETAIL MODAL
   ====================================================================== -->
   <div id="package-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="modal-title">
     <div id="modal-backdrop" class="fixed inset-0 bg-brand-navyDark/75 backdrop-blur-sm transition-opacity opacity-0"></div>
@@ -780,370 +758,324 @@
   </div>
 
   <!-- =====================================================================
-       MODULAR JAVASCRIPT DATA & INTERACTIVE ENGINE
+       MODULAR DATA & INTERACTIVE SCRIPT
   ====================================================================== -->
   <script>
     /**
      * 1. SITE CONFIGURATION
-     * Easily swap logoImageUrl, update email/Instagram, or edit About Us text.
+     * Swap logoImageUrl with your PNG file path anytime (e.g. './GOSAFE LOGO.png').
      */
     const SITE_CONFIG = {
       companyName: 'GO SAFE',
       tagline: 'WE CARE FOR YOUR JOURNEY.',
-      logoImageUrl: '', // Optional: e.g. './GOSAFE LOGO.png'
+      logoImageUrl: '',
       whatsappNumber: '918882752599',
       whatsappDisplay: '+91 8882752599',
-      emailPlaceholder: '[your-email@gosafe.com — Editable Placeholder]',
-      instagramPlaceholder: '[@gosafe_official — Editable Placeholder]',
+      emailPlaceholder: '[your-email@gosafe.com]',
+      instagramPlaceholder: '[@gosafe_official]',
       about: {
         heading: 'Travel With Confidence. Travel With GO SAFE.',
         paragraphs: [
-          'At GO SAFE, we believe every Indian holiday should feel effortless, memorable, and thoughtfully organized. Guided by our promise — "We Care For Your Journey." — we craft travel experiences across India that unite scenic beauty, cultural richness, and dependable comfort.',
-          'Whether you are planning a misty Himalayan retreat, a serene Kerala backwater cruise, a royal Rajasthan heritage circuit, a romantic honeymoon, or a sacred pilgrimage, our focus is on personalized planning and attentive assistance at every step.',
-          '[Editable Company Story Placeholder: Replace this paragraph with your official GO SAFE company story, mission, and team introduction anytime.]'
+          'At GO SAFE, we believe every holiday across India should feel effortless, safe, and thoughtfully organized. Guided by our promise — "We Care For Your Journey." — we bring together curated tour packages, reliable car & cab rentals, and comfortable accommodations.',
+          'Whether you are planning a serene Kerala backwater cruise, a royal Rajasthan heritage circuit, a Himalayan road trip, a romantic honeymoon, or a sacred pilgrimage, our team focuses on personalized planning and responsive assistance from start to finish.',
+          '[Editable Company Story Placeholder: Replace this paragraph with your official GO SAFE company story, background, and team introduction anytime.]'
         ]
       }
     };
 
-    const QUICK_PICK_DESTINATIONS = [
-      'Kashmir', 'Kerala', 'Ladakh', 'Spiti Valley', 'Rajasthan', 'Goa', 'Himachal', 'Meghalaya', 'Andaman'
-    ];
-
     /**
-     * 2. EXPLORE INDIA BY REGION (6 Visual Region Cards)
+     * 2. HERO CAROUSEL SLIDES (3 Slides)
      */
-    const INDIA_REGIONS = [
+    const HERO_SLIDES = [
       {
-        id: 'himalayas-north',
-        name: 'Himalayas & North',
-        subtitle: 'Kashmir, Himachal, Ladakh, Spiti, Uttarakhand',
-        image: 'https://images.unsplash.com/photo-1595815771614-ade9d652a65d?auto=format&fit=crop&w=700&q=80'
+        badge: 'GO SAFE • India Holidays',
+        heading: 'Your Journey, Our Responsibility.',
+        subtitle: 'Discover beautiful destinations, unforgettable experiences and perfectly planned holidays across India with GO SAFE.',
+        image: 'https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?auto=format&fit=crop&w=1920&q=85',
+        waMessage: 'Hello GO SAFE, I would like to explore your India holiday packages.'
       },
       {
-        id: 'south-backwaters',
-        name: 'South India & Backwaters',
-        subtitle: 'Kerala, Coorg, Kanyakumari',
-        image: 'https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?auto=format&fit=crop&w=700&q=80'
+        badge: 'Outstation & Sightseeing Fleet',
+        heading: 'Premium Car & Cab Rental Services Across India.',
+        subtitle: 'Clean, well-maintained vehicles and experienced chauffeurs for outstation tours, family trips, and airport transfers.',
+        image: 'https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?auto=format&fit=crop&w=1920&q=85',
+        waMessage: 'Hello GO SAFE, I am interested in booking a car/cab rental for an India trip. Please share details.'
       },
       {
-        id: 'royal-west-beaches',
-        name: 'Royal West & Beaches',
-        subtitle: 'Rajasthan, Goa',
-        image: 'https://images.unsplash.com/photo-1477587458883-47145ed94245?auto=format&fit=crop&w=700&q=80'
-      },
-      {
-        id: 'northeast-india',
-        name: 'Northeast India',
-        subtitle: 'Meghalaya, Sikkim, Darjeeling',
-        image: 'https://images.unsplash.com/photo-1589308078059-be1415eab4c3?auto=format&fit=crop&w=700&q=80'
-      },
-      {
-        id: 'indian-islands',
-        name: 'Indian Islands',
-        subtitle: 'Andaman, Lakshadweep',
-        image: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=700&q=80'
-      },
-      {
-        id: 'sacred-trails',
-        name: 'Sacred Trails',
-        subtitle: 'Varanasi, Ayodhya, Haridwar, Rishikesh, Vaishno Devi',
-        image: 'https://images.unsplash.com/photo-1561361513-2d000a50f0dc?auto=format&fit=crop&w=700&q=80'
+        badge: 'Tailor-Made Itineraries',
+        heading: "Let's Make Your Best India Trip Together.",
+        subtitle: 'Customized domestic tour packages, comfortable hotels, and dedicated assistance from planning to return.',
+        image: 'https://images.unsplash.com/photo-1477587458883-47145ed94245?auto=format&fit=crop&w=1920&q=85',
+        waMessage: 'Hello GO SAFE, I would like to plan a customized India holiday. Please assist.'
       }
     ];
 
-    const CATEGORY_FILTERS = [
-      'All India',
-      'Hill Stations',
-      'Beaches & Islands',
-      'Heritage & Royal',
-      'Adventure & Road Trips',
-      'Honeymoon',
-      'Spiritual',
-      'Weekend Getaways'
+    /**
+     * 3. POPULAR INDIAN DESTINATIONS (8 Cards)
+     */
+    const DESTINATIONS = [
+      { id: 'Kerala', name: 'Kerala', image: 'https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?auto=format&fit=crop&w=700&q=80' },
+      { id: 'Rajasthan', name: 'Rajasthan', image: 'https://images.unsplash.com/photo-1477587458883-47145ed94245?auto=format&fit=crop&w=700&q=80' },
+      { id: 'Himachal Pradesh', name: 'Himachal Pradesh', image: 'https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?auto=format&fit=crop&w=700&q=80' },
+      { id: 'Kashmir', name: 'Kashmir', image: 'https://images.unsplash.com/photo-1595815771614-ade9d652a65d?auto=format&fit=crop&w=700&q=80' },
+      { id: 'Golden Triangle', name: 'Golden Triangle', image: 'https://images.unsplash.com/photo-1564507592333-c60657eea523?auto=format&fit=crop&w=700&q=80' },
+      { id: 'Goa', name: 'Goa', image: 'https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?auto=format&fit=crop&w=700&q=80' },
+      { id: 'Ladakh', name: 'Ladakh & Spiti', image: 'https://images.unsplash.com/photo-1581793745862-99fde7fa73d2?auto=format&fit=crop&w=700&q=80' },
+      { id: 'Uttarakhand', name: 'Uttarakhand & Spiritual', image: 'https://images.unsplash.com/photo-1561361513-2d000a50f0dc?auto=format&fit=crop&w=700&q=80' }
     ];
 
     /**
-     * 3. 12 CURATED INDIA-ONLY PACKAGES
-     * Easy to expand, edit prices, durations, or full day-by-day itineraries.
+     * 4. FEATURED & POPULAR TOUR PACKAGES (3 Core + 6 Curated India Packages)
      */
-    const INDIA_PACKAGES = [
+    const TOUR_PACKAGES = [
       {
         id: 'kerala-explorer',
         title: 'Kerala Explorer',
-        regionId: 'south-backwaters',
-        regionLabel: 'South India & Backwaters',
-        categories: ['Beaches & Islands', 'Honeymoon'],
-        primaryCategory: 'Beaches & Islands',
+        destination: 'Kerala',
+        themes: ['Beach & Coastal Holidays', 'Family Holiday Packages', 'Romantic & Honeymoon Packages'],
+        categoryBadge: 'Featured Package',
+        location: 'Kochi • Munnar • Thekkady • Alleppey • Varkala • Trivandrum • Kanyakumari',
         routes: ['Kochi', 'Munnar', 'Thekkady', 'Alleppey', 'Varkala', 'Trivandrum', 'Kanyakumari'],
-        overview: 'Experience God’s Own Country—from misty Munnar tea estates and Periyar wildlife to tranquil Alleppey houseboats, Varkala cliffs, and Kanyakumari.',
-        duration: 'Customizable Duration',
-        price: 'Price on Request',
+        overview: 'Experience lush Munnar tea estates, Thekkady wildlife, serene Alleppey backwater houseboats, Varkala cliffs, and Kanyakumari.',
+        duration: 'Customizable Duration — Editable',
+        price: 'Price on Request — Editable',
         image: 'https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?auto=format&fit=crop&w=900&q=80',
-        highlights: ['Munnar Tea Gardens & Eravikulam', 'Alleppey Backwater Houseboat Experience', 'Varkala Cliff Beach & Kanyakumari Sunset']
+        highlights: ['Munnar Tea Gardens & Viewpoints', 'Alleppey Backwater Houseboat Cruise', 'Varkala Cliff Beach & Kanyakumari Sunset']
       },
       {
         id: 'rajasthan-heritage',
         title: 'Rajasthan Heritage Tour',
-        regionId: 'royal-west-beaches',
-        regionLabel: 'Royal West & Beaches',
-        categories: ['Heritage & Royal'],
-        primaryCategory: 'Heritage & Royal',
+        destination: 'Rajasthan',
+        themes: ['Family Holiday Packages', 'Luxury & Premium Holidays', 'Romantic & Honeymoon Packages'],
+        categoryBadge: 'Featured Package',
+        location: 'Jaipur • Udaipur • Jodhpur • Jaisalmer',
         routes: ['Jaipur', 'Udaipur', 'Jodhpur', 'Jaisalmer'],
-        overview: 'Step into royal history across grand hilltop forts, lakeside palaces, colorful bazaars, and golden Thar Desert dunes.',
-        duration: 'Customizable Duration',
-        price: 'Price on Request',
+        overview: 'Discover majestic hilltop forts, romantic lakeside palaces, colorful heritage bazaars, and golden Thar Desert dunes.',
+        duration: 'Customizable Duration — Editable',
+        price: 'Price on Request — Editable',
         image: 'https://images.unsplash.com/photo-1477587458883-47145ed94245?auto=format&fit=crop&w=900&q=80',
-        highlights: ['Amer Fort & Pink City Jaipur', 'Lake Pichola & City Palace Udaipur', 'Mehrangarh Fort & Jaisalmer Desert Camp']
+        highlights: ['Amer Fort & Pink City Jaipur', 'Lake Pichola & City Palace Udaipur', 'Mehrangarh Fort & Jaisalmer Desert Experience']
       },
       {
         id: 'himachal-adventure',
         title: 'Himachal Adventure',
-        regionId: 'himalayas-north',
-        regionLabel: 'Himalayas & North',
-        categories: ['Hill Stations', 'Adventure & Road Trips'],
-        primaryCategory: 'Hill Stations',
+        destination: 'Himachal Pradesh',
+        themes: ['Hill Station & Mountain Escapes', 'Adventure & Nature Tours', 'Family Holiday Packages'],
+        categoryBadge: 'Featured Package',
+        location: 'Shimla • Manali • Kasol • Dharamshala',
         routes: ['Shimla', 'Manali', 'Kasol', 'Dharamshala'],
-        overview: 'Journey through cedar forests, snow-kissed mountain passes, riverside cafes in Parvati Valley, and peaceful Himalayan slopes.',
-        duration: 'Customizable Duration',
-        price: 'Price on Request',
+        overview: 'Travel through cedar-lined mountain roads, snow-draped passes, scenic Parvati Valley, and peaceful Himalayan slopes.',
+        duration: 'Customizable Duration — Editable',
+        price: 'Price on Request — Editable',
         image: 'https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?auto=format&fit=crop&w=900&q=80',
-        highlights: ['Shimla Ridge & Kufri', 'Solang Valley & Atal Tunnel', 'Kasol Riverside & Dharamshala Monasteries']
+        highlights: ['Shimla Mall Road & Kufri', 'Solang Valley & Atal Tunnel', 'Kasol Riverside & Dharamshala Monasteries']
       },
       {
-        id: 'kashmir-paradise',
-        title: 'Kashmir Paradise Escape',
-        regionId: 'himalayas-north',
-        regionLabel: 'Himalayas & North',
-        categories: ['Hill Stations', 'Honeymoon'],
-        primaryCategory: 'Hill Stations',
+        id: 'golden-triangle',
+        title: 'Golden Triangle Tour',
+        destination: 'Golden Triangle',
+        themes: ['Family Holiday Packages', 'Weekend Getaways', 'Luxury & Premium Holidays'],
+        categoryBadge: 'Classic India',
+        location: 'Delhi • Agra • Jaipur',
+        routes: ['Delhi', 'Agra', 'Jaipur'],
+        overview: 'India’s iconic cultural circuit connecting historic monuments of Delhi, the timeless Taj Mahal in Agra, and royal Jaipur.',
+        duration: 'Customizable Duration — Editable',
+        price: 'Price on Request — Editable',
+        image: 'https://images.unsplash.com/photo-1564507592333-c60657eea523?auto=format&fit=crop&w=900&q=80',
+        highlights: ['Old & New Delhi Heritage Sightseeing', 'Taj Mahal & Agra Fort', 'Amer Fort, Hawa Mahal & City Palace']
+      },
+      {
+        id: 'kashmir-valley',
+        title: 'Kashmir Valley Escape',
+        destination: 'Kashmir',
+        themes: ['Hill Station & Mountain Escapes', 'Romantic & Honeymoon Packages', 'Family Holiday Packages'],
+        categoryBadge: 'Mountain Escape',
+        location: 'Srinagar • Gulmarg • Pahalgam • Sonamarg',
         routes: ['Srinagar', 'Gulmarg', 'Pahalgam', 'Sonamarg'],
-        overview: 'Discover Shikara rides on Dal Lake, snow-draped meadows of Gulmarg, pine valleys of Pahalgam, and golden glaciers of Sonamarg.',
-        duration: 'Customizable Duration',
-        price: 'Price on Request',
+        overview: 'Enjoy Shikara rides on Dal Lake, snow-kissed meadows of Gulmarg, pine valleys of Pahalgam, and scenic Sonamarg.',
+        duration: 'Customizable Duration — Editable',
+        price: 'Price on Request — Editable',
         image: 'https://images.unsplash.com/photo-1595815771614-ade9d652a65d?auto=format&fit=crop&w=900&q=80',
-        highlights: ['Dal Lake Houseboat & Shikara Ride', 'Gulmarg Gondola & Snow Meadows', 'Betaab Valley & Aru Valley in Pahalgam']
+        highlights: ['Dal Lake Houseboat & Shikara Ride', 'Gulmarg Gondola & Meadows', 'Betaab Valley & Aru Valley']
       },
       {
-        id: 'ladakh-expedition',
-        title: 'Ladakh High-Altitude Expedition',
-        regionId: 'himalayas-north',
-        regionLabel: 'Himalayas & North',
-        categories: ['Adventure & Road Trips', 'Hill Stations'],
-        primaryCategory: 'Adventure & Road Trips',
-        routes: ['Leh', 'Nubra Valley', 'Pangong Tso', 'Turtuk'],
-        overview: 'Cross iconic Himalayan mountain passes to turquoise high-altitude lakes, double-humped camel dunes, and ancient cliffside monasteries.',
-        duration: 'Customizable Duration',
-        price: 'Price on Request',
-        image: 'https://images.unsplash.com/photo-1581793745862-99fde7fa73d2?auto=format&fit=crop&w=900&q=80',
-        highlights: ['Khardung La & Nubra Sand Dunes', 'Pangong Tso Lake Overnight Stay', 'Turtuk Village & Leh Monasteries']
-      },
-      {
-        id: 'spiti-valley-roadtrip',
-        title: 'Spiti Valley Road Trip',
-        regionId: 'himalayas-north',
-        regionLabel: 'Himalayas & North',
-        categories: ['Adventure & Road Trips'],
-        primaryCategory: 'Adventure & Road Trips',
-        routes: ['Shimla', 'Chitkul', 'Kalpa', 'Kaza', 'Chandratal'],
-        overview: 'An unforgettable trans-Himalayan circuit through Kinnaur orchards, high-altitude villages, Key Monastery, and crescent-shaped Chandratal Lake.',
-        duration: 'Customizable Duration',
-        price: 'Price on Request',
-        image: 'https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?auto=format&fit=crop&w=900&q=80',
-        highlights: ['Chitkul Last Village & Kalpa Views', 'Key Monastery, Kibber & Hikkim', 'Chandratal Lake Camping Experience']
-      },
-      {
-        id: 'goa-coastal-culture',
-        title: 'Goa Coastal & Culture Getaway',
-        regionId: 'royal-west-beaches',
-        regionLabel: 'Royal West & Beaches',
-        categories: ['Beaches & Islands', 'Weekend Getaways'],
-        primaryCategory: 'Beaches & Islands',
-        routes: ['North Goa', 'South Goa', 'Old Goa', 'Dudhsagar'],
-        overview: 'Blend vibrant North Goa beaches and heritage Portuguese churches with serene South Goa coves and lush waterfall excursions.',
-        duration: 'Customizable Duration',
-        price: 'Price on Request',
+        id: 'goa-coastal',
+        title: 'Goa Coastal Retreat',
+        destination: 'Goa',
+        themes: ['Beach & Coastal Holidays', 'Weekend Getaways', 'Romantic & Honeymoon Packages'],
+        categoryBadge: 'Coastal Holiday',
+        location: 'North Goa • South Goa • Old Goa',
+        routes: ['North Goa', 'South Goa', 'Old Goa'],
+        overview: 'Unwind across sun-kissed beaches, heritage churches, coastal forts, and tranquil South Goa resorts.',
+        duration: 'Customizable Duration — Editable',
+        price: 'Price on Request — Editable',
         image: 'https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?auto=format&fit=crop&w=900&q=80',
-        highlights: ['Baga, Calangute & Chapora Fort', 'Old Goa Heritage & Fontainhas Walk', 'Serene South Goa Beaches & Dudhsagar']
+        highlights: ['North Goa Beaches & Fort Aguada', 'Old Goa Churches & Fontainhas', 'Serene South Goa Coastline']
       },
       {
-        id: 'meghalaya-living-roots',
-        title: 'Meghalaya Living Roots Trail',
-        regionId: 'northeast-india',
-        regionLabel: 'Northeast India',
-        categories: ['Hill Stations', 'Adventure & Road Trips'],
-        primaryCategory: 'Hill Stations',
-        routes: ['Shillong', 'Cherrapunji', 'Dawki', 'Mawlynnong'],
-        overview: 'Explore the Abode of Clouds with cascading waterfalls, crystal-clear Umngot River boating, living root bridges, and Asia’s cleanest village.',
-        duration: 'Customizable Duration',
-        price: 'Price on Request',
-        image: 'https://images.unsplash.com/photo-1589308078059-be1415eab4c3?auto=format&fit=crop&w=900&q=80',
-        highlights: ['Nohkalikai Falls & Seven Sisters Falls', 'Crystal-Clear Dawki River Boating', 'Mawlynnong & Living Root Bridges']
+        id: 'ladakh-nubra',
+        title: 'Ladakh & Nubra Expedition',
+        destination: 'Ladakh',
+        themes: ['Adventure & Nature Tours', 'Hill Station & Mountain Escapes'],
+        categoryBadge: 'High-Altitude',
+        location: 'Leh • Nubra Valley • Pangong Tso',
+        routes: ['Leh', 'Nubra Valley', 'Pangong Tso'],
+        overview: 'Journey across high Himalayan passes to ancient monasteries, sand dunes in Nubra Valley, and turquoise Pangong Lake.',
+        duration: 'Customizable Duration — Editable',
+        price: 'Price on Request — Editable',
+        image: 'https://images.unsplash.com/photo-1581793745862-99fde7fa73d2?auto=format&fit=crop&w=900&q=80',
+        highlights: ['Khardung La Pass & Hunder Dunes', 'Pangong Tso Scenic Lake Stay', 'Leh Monasteries & Shanti Stupa']
       },
       {
-        id: 'andaman-island-retreat',
-        title: 'Andaman Island Retreat',
-        regionId: 'indian-islands',
-        regionLabel: 'Indian Islands',
-        categories: ['Beaches & Islands', 'Honeymoon'],
-        primaryCategory: 'Beaches & Islands',
-        routes: ['Port Blair', 'Havelock Island', 'Neil Island'],
-        overview: 'Escape to powdery white sands, coral reefs, and emerald waters across India’s premier tropical island archipelago.',
-        duration: 'Customizable Duration',
-        price: 'Price on Request',
-        image: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=900&q=80',
-        highlights: ['Radhanagar Beach at Havelock', 'Coral Reefs & Water Activities', 'Cellular Jail Light & Sound Show']
-      },
-      {
-        id: 'varanasi-ayodhya-yatra',
-        title: 'Sacred Varanasi & Ayodhya Yatra',
-        regionId: 'sacred-trails',
-        regionLabel: 'Sacred Trails',
-        categories: ['Spiritual'],
-        primaryCategory: 'Spiritual',
-        routes: ['Varanasi', 'Sarnath', 'Ayodhya', 'Haridwar'],
-        overview: 'A peaceful, well-assisted spiritual journey covering sacred temples, evening Ganga Aarti, and timeless heritage ghats.',
-        duration: 'Customizable Duration',
-        price: 'Price on Request',
+        id: 'varanasi-ayodhya',
+        title: 'Spiritual Varanasi & Ayodhya Trail',
+        destination: 'Uttarakhand',
+        themes: ['Spiritual & Religious Tours', 'Family Holiday Packages'],
+        categoryBadge: 'Spiritual Yatra',
+        location: 'Varanasi • Ayodhya • Haridwar • Rishikesh',
+        routes: ['Varanasi', 'Ayodhya', 'Haridwar', 'Rishikesh'],
+        overview: 'A peaceful, well-assisted pilgrimage covering sacred temples, evening Ganga Aarti, and timeless spiritual heritage.',
+        duration: 'Customizable Duration — Editable',
+        price: 'Price on Request — Editable',
         image: 'https://images.unsplash.com/photo-1561361513-2d000a50f0dc?auto=format&fit=crop&w=900&q=80',
-        highlights: ['Kashi Vishwanath & Dashashwamedh Aarti', 'Shri Ram Janmabhoomi Darshan in Ayodhya', 'Sarnath & Har Ki Pauri Spiritual Visit']
+        highlights: ['Kashi Vishwanath & Dashashwamedh Aarti', 'Ayodhya Temple Darshan', 'Haridwar & Rishikesh Sacred Ghats']
       },
       {
-        id: 'rishikesh-mussoorie-weekend',
-        title: 'Rishikesh & Mussoorie Weekend Escape',
-        regionId: 'himalayas-north',
-        regionLabel: 'Himalayas & North',
-        categories: ['Weekend Getaways', 'Spiritual', 'Hill Stations'],
-        primaryCategory: 'Weekend Getaways',
-        routes: ['Rishikesh', 'Haridwar', 'Mussoorie'],
-        overview: 'The ideal short escape combining tranquil riverside cafés and Ganga Aarti in Rishikesh with colonial hill-station charm in Mussoorie.',
-        duration: 'Customizable Duration',
-        price: 'Price on Request',
-        image: 'https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&w=900&q=80',
-        highlights: ['Triveni Ghat Aarti & Laxman Jhula', 'Kempty Falls & Mall Road Mussoorie', 'Scenic Drive Through Dehradun Valley']
-      },
-      {
-        id: 'udaipur-romantic-luxury',
-        title: 'Udaipur Romantic & Luxury Escape',
-        regionId: 'royal-west-beaches',
-        regionLabel: 'Royal West & Beaches',
-        categories: ['Honeymoon', 'Heritage & Royal'],
-        primaryCategory: 'Honeymoon',
-        routes: ['Udaipur', 'Kumbhalgarh', 'Lake Pichola'],
-        overview: 'Celebrate romance in the City of Lakes with sunset boat rides, heritage palace stays, private chauffeur transfers, and Aravalli views.',
-        duration: 'Customizable Duration',
-        price: 'Price on Request',
-        image: 'https://images.unsplash.com/photo-1599661046289-e31897846e41?auto=format&fit=crop&w=900&q=80',
-        highlights: ['Sunset Boat Ride on Lake Pichola', 'City Palace, Sajjangarh & Bagore Ki Haveli', 'Kumbhalgarh Fort Heritage Excursion']
+        id: 'andaman-island',
+        title: 'Andaman Island Getaway',
+        destination: 'Andaman',
+        themes: ['Beach & Coastal Holidays', 'Romantic & Honeymoon Packages', 'Luxury & Premium Holidays'],
+        categoryBadge: 'Island Escape',
+        location: 'Port Blair • Havelock Island • Neil Island',
+        routes: ['Port Blair', 'Havelock Island', 'Neil Island'],
+        overview: 'Discover powdery white sands, turquoise lagoons, and serene island resorts across the Andaman archipelago.',
+        duration: 'Customizable Duration — Editable',
+        price: 'Price on Request — Editable',
+        image: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=900&q=80',
+        highlights: ['Radhanagar Beach at Havelock', 'Neil Island Coral Beaches', 'Cellular Jail & Ross Island']
       }
     ];
 
     /**
-     * 4. TRAVEL VIBES / TOUR THEMES (8 Themes)
+     * 5. CAR & CAB RENTAL FLEET (4 Categories)
+     */
+    const FLEET_VEHICLES = [
+      {
+        name: 'Sedan (Swift Dzire / Etios)',
+        capacity: '1–3 Passengers',
+        idealFor: 'Couples, solo travelers & city/airport transfers',
+        features: ['Air Conditioned', 'Experienced Chauffeur', 'Clean & Sanitized'],
+        rate: 'Rate on Request',
+        image: 'https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=700&q=80'
+      },
+      {
+        name: 'SUV (Ertiga / Innova Crysta)',
+        capacity: '4–6 Passengers',
+        idealFor: 'Family holidays, hill stations & long road trips',
+        features: ['Spacious Luggage', 'Dual AC Comfort', 'Hill-Driving Experts'],
+        rate: 'Rate on Request',
+        image: 'https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?auto=format&fit=crop&w=700&q=80'
+      },
+      {
+        name: 'Tempo Traveller (12–17 Seater)',
+        capacity: '12–17 Passengers',
+        idealFor: 'Group tours, extended families & pilgrimages',
+        features: ['Push-Back Seats', 'Ample Headroom', 'Outstation Ready'],
+        rate: 'Rate on Request',
+        image: 'https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&w=700&q=80'
+      },
+      {
+        name: 'Luxury & Chauffeur-Driven Cars',
+        capacity: '2–4 Passengers',
+        idealFor: 'Premium holidays, honeymoons & executive travel',
+        features: ['Premium Interiors', 'Dedicated Chauffeur', 'VIP Airport Pickup'],
+        rate: 'Rate on Request',
+        image: 'https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=700&q=80'
+      }
+    ];
+
+    /**
+     * 6. ALL 8 GO SAFE TOUR THEMES
      */
     const TOUR_THEMES = [
       {
         title: 'Hill Station & Mountain Escapes',
-        filterCategory: 'Hill Stations',
-        places: 'Manali • Shimla • Kashmir • Mussoorie • Darjeeling',
-        image: 'https://images.unsplash.com/photo-1595815771614-ade9d652a65d?auto=format&fit=crop&w=800&q=80'
+        destinations: 'Manali • Shimla • Kashmir • Mussoorie • Darjeeling',
+        description: 'Cool mountain breezes, snow-capped peaks, and scenic hill-town stays.',
+        image: 'https://images.unsplash.com/photo-1595815771614-ade9d652a65d?auto=format&fit=crop&w=700&q=80'
       },
       {
         title: 'Beach & Coastal Holidays',
-        filterCategory: 'Beaches & Islands',
-        places: 'Goa • Kerala • Andaman • Lakshadweep',
-        image: 'https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?auto=format&fit=crop&w=800&q=80'
+        destinations: 'Goa • Kerala • Andaman • Lakshadweep',
+        description: 'Sun-drenched coastlines, tranquil backwaters, and tropical island getaways.',
+        image: 'https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?auto=format&fit=crop&w=700&q=80'
       },
       {
         title: 'Adventure & Nature Tours',
-        filterCategory: 'Adventure & Road Trips',
-        places: 'Rishikesh • Kasol • Spiti Valley • Ladakh',
-        image: 'https://images.unsplash.com/photo-1581793745862-99fde7fa73d2?auto=format&fit=crop&w=800&q=80'
+        destinations: 'Rishikesh • Kasol • Spiti Valley • Ladakh',
+        description: 'High-altitude road trips, river valleys, and raw Himalayan wilderness.',
+        image: 'https://images.unsplash.com/photo-1581793745862-99fde7fa73d2?auto=format&fit=crop&w=700&q=80'
       },
       {
         title: 'Family Holiday Packages',
-        filterCategory: 'All India',
-        places: 'Kerala • Rajasthan • Himachal • Uttarakhand',
-        image: 'https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?auto=format&fit=crop&w=800&q=80'
+        destinations: 'Kerala • Rajasthan • Himachal Pradesh • Uttarakhand',
+        description: 'Comfortable, well-paced itineraries designed for all age groups.',
+        image: 'https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?auto=format&fit=crop&w=700&q=80'
       },
       {
         title: 'Romantic & Honeymoon Packages',
-        filterCategory: 'Honeymoon',
-        places: 'Kashmir • Manali • Udaipur • Andaman',
-        image: 'https://images.unsplash.com/photo-1599661046289-e31897846e41?auto=format&fit=crop&w=800&q=80'
+        destinations: 'Kashmir • Manali • Udaipur • Andaman',
+        description: 'Private transfers, scenic stays, and memorable moments for couples.',
+        image: 'https://images.unsplash.com/photo-1599661046289-e31897846e41?auto=format&fit=crop&w=700&q=80'
       },
       {
         title: 'Spiritual & Religious Tours',
-        filterCategory: 'Spiritual',
-        places: 'Varanasi • Ayodhya • Haridwar • Rishikesh • Vaishno Devi',
-        image: 'https://images.unsplash.com/photo-1561361513-2d000a50f0dc?auto=format&fit=crop&w=800&q=80'
+        destinations: 'Varanasi • Ayodhya • Haridwar • Rishikesh • Vaishno Devi',
+        description: 'Peaceful, well-assisted pilgrimages to India’s most sacred destinations.',
+        image: 'https://images.unsplash.com/photo-1561361513-2d000a50f0dc?auto=format&fit=crop&w=700&q=80'
       },
       {
         title: 'Luxury & Premium Holidays',
-        filterCategory: 'Heritage & Royal',
-        places: 'Luxury Resorts • Premium Hotels • Private Cabs',
-        image: 'https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=800&q=80'
+        destinations: 'Luxury Resorts • Premium Hotels • Private Cabs',
+        description: 'Elevated stays, private chauffeur-driven vehicles, and bespoke experiences.',
+        image: 'https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=700&q=80'
       },
       {
         title: 'Weekend Getaways',
-        filterCategory: 'Weekend Getaways',
-        places: 'Short Trips • 2–3 Day Holidays • Nearby Escapes',
-        image: 'https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&w=800&q=80'
+        destinations: 'Short Trips • 2–3 Day Holidays • Nearby Destinations',
+        description: 'Refreshing quick escapes tailored for weekends and short breaks.',
+        image: 'https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&w=700&q=80'
       }
     ];
 
     /**
-     * 5. SERVICES & WHY CHOOSE GO SAFE
+     * 7. TRAVEL SERVICES & WHY CHOOSE GO SAFE
      */
-    const SERVICES = [
-      { title: 'Domestic Tour Packages', desc: 'Curated India itineraries across mountains, beaches, heritage circuits, and spiritual trails.' },
-      { title: 'Hotel Reservations', desc: 'Comfortable stays selected to match your budget—from cozy retreats to premium resorts.' },
-      { title: 'Cab & Transportation', desc: 'Clean, reliable vehicles with experienced drivers for smooth intercity and local sightseeing.' },
-      { title: 'Houseboat Bookings', desc: 'Authentic backwater houseboat stays arranged with care for relaxing cruises.' },
-      { title: 'Customized Tour Planning', desc: 'Tailor-made routes built around your exact dates, pace, and destination wishlist.' },
-      { title: 'Family & Group Holidays', desc: 'Seamless planning for multi-generational families and group trips across India.' },
-      { title: 'Honeymoon Packages', desc: 'Thoughtfully planned romantic getaways with scenic stays and private transfers.' }
+    const TRAVEL_SERVICES = [
+      { title: 'Domestic Tour Packages', desc: 'Customized India holiday packages covering mountains, beaches, heritage, and spiritual trails.' },
+      { title: 'Hotel Reservations', desc: 'Handpicked hotels and resorts matched to your comfort level and budget.' },
+      { title: 'Cab & Transportation', desc: 'Clean, reliable cars and tempo travellers with experienced drivers.' },
+      { title: 'Houseboat Bookings', desc: 'Serene backwater houseboat stays arranged with attentive hospitality.' },
+      { title: 'Customized Tour Planning', desc: 'Tailor-made routes built around your exact dates, pace, and wishlist.' },
+      { title: 'Family & Group Holidays', desc: 'Smooth coordination for multi-generational families and group trips.' },
+      { title: 'Honeymoon Packages', desc: 'Thoughtfully curated romantic itineraries with private transfers and scenic stays.' }
     ];
 
-    const WHY_CHOOSE = [
-      { title: 'Personalized Travel Experiences', desc: 'Trips shaped around your pace and preferences.' },
-      { title: 'Comfortable Accommodation', desc: 'Welcoming hotels and resorts chosen for quality rest.' },
-      { title: 'Reliable Transportation', desc: 'Dependable cabs and punctual transfer coordination.' },
-      { title: 'Customized Holiday Packages', desc: 'Flexible itineraries tailored to your dates and budget.' },
-      { title: 'Dedicated Customer Assistance', desc: 'Responsive WhatsApp and phone support throughout your trip.' }
-    ];
-
-    /**
-     * 6. FAQ DATA (5 Practical Q&As)
-     */
-    const FAQS = [
-      {
-        q: 'Can I customize the duration and destinations of any India tour package?',
-        a: 'Yes! Every package shown on GO SAFE is completely customizable. You can add or remove destinations, adjust the number of nights, choose your preferred hotel category, and travel on your own dates.'
-      },
-      {
-        q: 'How do I get pricing and a day-by-day itinerary?',
-        a: 'Simply click any "WhatsApp" button on a package card or use our Custom India Trip builder. Share your travel month, number of travelers, and preferences on WhatsApp (+91 8882752599), and we will share a tailored itinerary and quote.'
-      },
-      {
-        q: 'Do you arrange standalone hotel, cab, or Kerala houseboat bookings?',
-        a: 'Yes. Along with complete domestic tour packages, GO SAFE also assists with hotel reservations, private cab and transportation arrangements, and houseboat bookings.'
-      },
-      {
-        q: 'Are your packages suitable for families, senior citizens, and honeymoon couples?',
-        a: 'Absolutely. We plan comfortable, well-paced itineraries for families with kids or seniors, private romantic trips for honeymooners, and adventurous road trips for friends and solo travelers.'
-      },
-      {
-        q: 'What if the Indian destination I want to visit is not listed yet?',
-        a: 'We cover destinations all across India and are continuously adding more packages. Send us a message on WhatsApp with your desired destination, and we will happily design a custom trip for you.'
-      }
+    const WHY_CHOOSE_ITEMS = [
+      { title: 'Personalized Travel Experiences', desc: 'Itineraries shaped around your travel style and pace.' },
+      { title: 'Comfortable Accommodation', desc: 'Quality hotels and resorts selected for restful stays.' },
+      { title: 'Reliable Transportation', desc: 'Well-maintained vehicles and punctual chauffeur service.' },
+      { title: 'Customized Holiday Packages', desc: '100% flexible plans tailored to your dates and group.' },
+      { title: 'Dedicated Customer Assistance', desc: 'Responsive WhatsApp and phone support throughout your journey.' }
     ];
 
     /**
-     * STATE FOR LIVE SEARCH & FILTERING
+     * STATE
      */
-    let currentSearch = '';
-    let currentCategory = 'All India';
-    let currentRegion = '';
+    let activeSlideIndex = 0;
+    let slideTimer = null;
+    let activeDestinationFilter = 'All';
+    let activeThemeFilter = 'All';
 
     /**
      * HELPERS
@@ -1211,7 +1143,7 @@
     }
 
     /**
-     * RENDER STATIC BRANDING, LOGOS & ICONS
+     * RENDER STATIC BRANDING & DROPDOWNS
      */
     function renderStaticElements() {
       document.querySelectorAll('[data-logo-slot]').forEach((slot, idx) => {
@@ -1225,182 +1157,234 @@
         el.innerHTML = getWhatsAppSvg('wa-icon-md', 20);
       });
 
-      const generalUrl = buildWhatsAppUrl(`Hello ${SITE_CONFIG.companyName}, I would like to enquire about your curated India tour packages.`);
-      ['nav-wa-btn', 'mobile-wa-btn', 'coming-soon-wa-btn', 'contact-wa-card', 'footer-wa-link', 'floating-wa-btn', 'empty-state-wa-btn'].forEach((id) => {
+      const generalUrl = buildWhatsAppUrl(`Hello ${SITE_CONFIG.companyName}, I would like to enquire about your India tour packages and car rental services.`);
+      ['top-wa-phone', 'top-wa-cta', 'nav-wa-btn', 'mobile-wa-btn', 'coming-soon-wa-btn', 'contact-wa-card', 'footer-wa-link', 'floating-wa-btn', 'empty-wa-btn'].forEach((id) => {
         const el = document.getElementById(id);
         if (el) el.href = generalUrl;
       });
 
+      document.getElementById('top-email').textContent = SITE_CONFIG.emailPlaceholder;
+      document.getElementById('top-instagram').textContent = SITE_CONFIG.instagramPlaceholder;
       document.getElementById('contact-wa-number').textContent = SITE_CONFIG.whatsappDisplay;
-      document.getElementById('contact-email').textContent = SITE_CONFIG.emailPlaceholder;
-      document.getElementById('contact-instagram').textContent = SITE_CONFIG.instagramPlaceholder;
+      document.getElementById('contact-email').textContent = `${SITE_CONFIG.emailPlaceholder} — Editable Placeholder`;
+      document.getElementById('contact-instagram').textContent = `${SITE_CONFIG.instagramPlaceholder} — Editable Placeholder`;
       document.getElementById('footer-email').textContent = SITE_CONFIG.emailPlaceholder;
       document.getElementById('footer-instagram').textContent = SITE_CONFIG.instagramPlaceholder;
+      document.getElementById('current-year').textContent = new Date().getFullYear();
 
       document.getElementById('about-heading').textContent = SITE_CONFIG.about.heading;
       document.getElementById('about-paragraphs').innerHTML = SITE_CONFIG.about.paragraphs.map((p) => `<p>${p}</p>`).join('');
-      document.getElementById('current-year').textContent = new Date().getFullYear();
 
-      // Quick-pick chips in Hero
-      document.getElementById('hero-quick-chips').innerHTML = QUICK_PICK_DESTINATIONS.map((dest) => `
-        <button type="button" onclick="searchByDestination('${dest}')"
-                class="px-3.5 py-1.5 rounded-full bg-white/15 hover:bg-brand-amber text-white hover:text-brand-navyDark backdrop-blur-md border border-white/20 text-xs font-semibold transition-all">
-          ${dest}
-        </button>
-      `).join('');
+      // Populate Trip Finder & Contact Dropdowns
+      const finderDest = document.getElementById('finder-destination');
+      const cfDest = document.getElementById('cf-destination');
+      const destOptions = ['Kerala', 'Rajasthan', 'Himachal Pradesh', 'Kashmir', 'Golden Triangle', 'Goa', 'Ladakh', 'Uttarakhand', 'Andaman'];
+      destOptions.forEach((d) => {
+        finderDest.innerHTML += `<option value="${d}">${d}</option>`;
+        cfDest.innerHTML += `<option value="${d}">${d}</option>`;
+      });
 
-      // Populate contact form dropdown
-      const cfSelect = document.getElementById('cf-package');
-      cfSelect.innerHTML = `
-        <option value="Custom India Trip">Custom India Trip / General Enquiry</option>
-        <optgroup label="Curated India Packages">
-          ${INDIA_PACKAGES.map((p) => `<option value="${p.title}">${p.title}</option>`).join('')}
-        </optgroup>
-        <optgroup label="Tour Themes">
-          ${TOUR_THEMES.map((t) => `<option value="${t.title}">${t.title}</option>`).join('')}
-        </optgroup>
-      `;
+      const finderTheme = document.getElementById('finder-theme');
+      TOUR_THEMES.forEach((t) => {
+        finderTheme.innerHTML += `<option value="${t.title}">${t.title}</option>`;
+      });
     }
 
     /**
-     * RENDER REGIONS STRIP
+     * HERO CAROUSEL
      */
-    function renderRegions() {
-      const grid = document.getElementById('regions-grid');
-      const footerList = document.getElementById('footer-regions-list');
+    function renderHeroCarousel() {
+      const container = document.getElementById('hero-slides-container');
+      const dots = document.getElementById('hero-dots');
 
-      grid.innerHTML = INDIA_REGIONS.map((region) => {
-        const count = INDIA_PACKAGES.filter((p) => p.regionId === region.id).length;
-        const isActive = currentRegion === region.id;
-        return `
-          <button type="button" onclick="filterByRegion('${region.id}')"
-                  class="group relative min-w-[210px] lg:min-w-0 h-52 rounded-2xl overflow-hidden text-left snap-start flex-shrink-0 shadow-soft hover:shadow-card-hover transition-all duration-300 ${isActive ? 'ring-4 ring-brand-amber' : 'ring-1 ring-slate-200'}">
-            <img src="${region.image}" alt="${region.name}" loading="lazy"
-                 class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
-                 onerror="this.src='https://placehold.co/600x700/0B3954/F2C17D?text=${encodeURIComponent(region.name)}'" />
-            <div class="absolute inset-0 bg-gradient-to-t from-brand-navyDark/90 via-brand-navyDark/35 to-transparent"></div>
-            <div class="absolute top-3 left-3">
-              <span class="px-2.5 py-1 rounded-full bg-white/90 text-brand-navy text-[10px] font-bold uppercase tracking-wider">
-                ${count} ${count === 1 ? 'Trip' : 'Trips'}
-              </span>
+      container.innerHTML = HERO_SLIDES.map((slide, idx) => `
+        <div class="hero-slide ${idx === 0 ? 'active' : ''} absolute inset-0 flex items-center justify-center">
+          <img src="${slide.image}" alt="${slide.heading}"
+               class="absolute inset-0 w-full h-full object-cover object-center"
+               onerror="this.src='https://placehold.co/1920x1080/0B3954/F2C17D?text=GO+SAFE+India'" />
+          <div class="absolute inset-0 bg-gradient-to-b from-brand-navyDark/80 via-brand-navy/60 to-brand-navyDark/85"></div>
+          <div class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center pb-14">
+            <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/15 backdrop-blur-md border border-brand-amber/40 text-brand-amberLight text-xs font-bold uppercase tracking-widest mb-5">
+              <span class="w-2 h-2 rounded-full bg-brand-amber"></span>
+              <span>${slide.badge}</span>
+            </span>
+            <h1 class="font-serif text-3xl sm:text-5xl lg:text-6xl font-bold text-white leading-tight mb-4 drop-shadow-sm">
+              ${slide.heading}
+            </h1>
+            <p class="max-w-2xl mx-auto text-sm sm:text-lg text-slate-200 leading-relaxed mb-8">
+              ${slide.subtitle}
+            </p>
+            <div class="flex flex-wrap items-center justify-center gap-3 sm:gap-4">
+              <a href="#packages"
+                 class="px-7 py-3.5 rounded-full bg-brand-amber hover:bg-brand-amberLight text-brand-navyDark font-bold text-sm sm:text-base shadow-lg transition-all transform hover:-translate-y-0.5">
+                Explore Packages
+              </a>
+              <a href="${buildWhatsAppUrl(slide.waMessage)}" target="_blank" rel="noopener noreferrer"
+                 class="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-whatsapp hover:bg-whatsapp-hover text-white font-bold text-sm sm:text-base shadow-lg transition-all transform hover:-translate-y-0.5">
+                ${getWhatsAppSvg('wa-icon-md', 20)}
+                <span>WhatsApp Enquiry</span>
+              </a>
             </div>
-            <div class="absolute bottom-3.5 left-3.5 right-3.5">
-              <h3 class="font-serif text-lg font-bold text-white leading-snug mb-1">${region.name}</h3>
-              <p class="text-[11px] text-slate-200 line-clamp-2 leading-tight">${region.subtitle}</p>
+          </div>
+        </div>
+      `).join('');
+
+      dots.innerHTML = HERO_SLIDES.map((_, idx) => `
+        <button type="button" onclick="goToSlide(${idx})" aria-label="Go to slide ${idx + 1}"
+                class="hero-dot h-2.5 rounded-full transition-all ${idx === 0 ? 'w-8 bg-brand-amber' : 'w-2.5 bg-white/50 hover:bg-white'}"></button>
+      `).join('');
+
+      startSlideAutoplay();
+    }
+
+    function goToSlide(index) {
+      const slides = document.querySelectorAll('.hero-slide');
+      const dots = document.querySelectorAll('.hero-dot');
+      activeSlideIndex = (index + HERO_SLIDES.length) % HERO_SLIDES.length;
+
+      slides.forEach((s, i) => s.classList.toggle('active', i === activeSlideIndex));
+      dots.forEach((d, i) => {
+        d.className = `hero-dot h-2.5 rounded-full transition-all ${i === activeSlideIndex ? 'w-8 bg-brand-amber' : 'w-2.5 bg-white/50 hover:bg-white'}`;
+      });
+    }
+
+    function startSlideAutoplay() {
+      if (slideTimer) clearInterval(slideTimer);
+      slideTimer = setInterval(() => goToSlide(activeSlideIndex + 1), 6000);
+    }
+
+    /**
+     * RENDER DESTINATIONS GRID & FOOTER LIST
+     */
+    function renderDestinations() {
+      const grid = document.getElementById('destinations-grid');
+      const footerList = document.getElementById('footer-destinations-list');
+
+      grid.innerHTML = DESTINATIONS.map((dest) => {
+        const count = TOUR_PACKAGES.filter((p) => p.destination === dest.id).length;
+        return `
+          <button type="button" onclick="selectDestination('${dest.id}')"
+                  class="group relative h-52 sm:h-60 rounded-2xl overflow-hidden text-left shadow-soft hover:shadow-card-hover transition-all duration-300 ring-1 ring-slate-200/80 reveal">
+            <img src="${dest.image}" alt="${dest.name}" loading="lazy"
+                 class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                 onerror="this.src='https://placehold.co/600x700/0B3954/F2C17D?text=${encodeURIComponent(dest.name)}'" />
+            <div class="absolute inset-0 bg-gradient-to-t from-brand-navyDark/90 via-brand-navyDark/25 to-transparent"></div>
+            <span class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-white/95 text-brand-navy text-[10px] font-bold uppercase tracking-wider shadow-sm">
+              ${count} ${count === 1 ? 'Package' : 'Packages'}
+            </span>
+            <div class="absolute bottom-4 left-4 right-4">
+              <h3 class="font-serif text-lg sm:text-xl font-bold text-white leading-snug">${dest.name}</h3>
+              <span class="inline-flex items-center gap-1 text-[11px] font-semibold text-brand-amberLight mt-1">
+                <span>Explore Trips</span>
+                <svg width="12" height="12" class="w-3 h-3 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                </svg>
+              </span>
             </div>
           </button>
         `;
       }).join('');
 
-      footerList.innerHTML = INDIA_REGIONS.map((r) => `
+      footerList.innerHTML = DESTINATIONS.slice(0, 6).map((d) => `
         <li>
-          <a href="#trips" onclick="filterByRegion('${r.id}')" class="hover:text-brand-amberLight transition-colors">${r.name}</a>
+          <a href="#packages" onclick="selectDestination('${d.id}')" class="hover:text-brand-amberLight transition-colors">${d.name} Tours</a>
         </li>
       `).join('');
     }
 
     /**
-     * RENDER CATEGORY PILLS
+     * RENDER PACKAGE FILTER TABS & GRID
      */
-    function renderCategoryFilters() {
-      const container = document.getElementById('category-filters');
-      container.innerHTML = CATEGORY_FILTERS.map((cat) => {
-        const isActive = currentCategory === cat && !currentRegion;
+    function renderPackageFilterTabs() {
+      const tabs = ['All', 'Kerala', 'Rajasthan', 'Himachal Pradesh', 'Golden Triangle', 'Kashmir', 'Goa', 'Ladakh', 'Uttarakhand', 'Andaman'];
+      document.getElementById('package-filter-tabs').innerHTML = tabs.map((tab) => {
+        const isActive = activeDestinationFilter === tab;
         return `
-          <button type="button" onclick="filterByCategory('${cat}')"
-                  class="px-4 py-2 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap transition-all ${
+          <button type="button" onclick="filterByTab('${tab}')"
+                  class="px-4 py-2 rounded-full text-xs sm:text-sm font-bold whitespace-nowrap transition-all ${
                     isActive
                       ? 'bg-brand-navy text-white shadow-md'
-                      : 'bg-white text-slate-600 border border-slate-200 hover:border-brand-teal hover:text-brand-navy'
+                      : 'bg-brand-canvas text-slate-600 border border-slate-200 hover:border-brand-teal hover:text-brand-navy'
                   }">
-            ${cat}
+            ${tab === 'All' ? 'All India' : tab}
           </button>
         `;
       }).join('');
     }
 
-    /**
-     * FILTER & RENDER INDIA PACKAGES
-     */
-    function getFilteredPackages() {
-      return INDIA_PACKAGES.filter((pkg) => {
-        const matchesRegion = !currentRegion || pkg.regionId === currentRegion;
-        const matchesCategory = currentCategory === 'All India' || pkg.categories.includes(currentCategory);
-        const q = currentSearch.trim().toLowerCase();
-        const matchesSearch = !q ||
-          pkg.title.toLowerCase().includes(q) ||
-          pkg.regionLabel.toLowerCase().includes(q) ||
-          pkg.overview.toLowerCase().includes(q) ||
-          pkg.routes.some((r) => r.toLowerCase().includes(q)) ||
-          pkg.categories.some((c) => c.toLowerCase().includes(q));
-        return matchesRegion && matchesCategory && matchesSearch;
-      });
-    }
-
     function renderPackages() {
-      const filtered = getFilteredPackages();
-      const grid = document.getElementById('packages-grid');
-      const emptyState = document.getElementById('empty-packages-state');
-      const counter = document.getElementById('results-counter');
-      const resetBtn = document.getElementById('reset-filters-btn');
+      const filtered = TOUR_PACKAGES.filter((pkg) => {
+        const matchDest = activeDestinationFilter === 'All' || pkg.destination === activeDestinationFilter;
+        const matchTheme = activeThemeFilter === 'All' || pkg.themes.includes(activeThemeFilter);
+        return matchDest && matchTheme;
+      });
 
-      const isFiltered = currentSearch.trim() !== '' || currentCategory !== 'All India' || currentRegion !== '';
+      const grid = document.getElementById('packages-grid');
+      const empty = document.getElementById('packages-empty');
+      const label = document.getElementById('packages-count-label');
+      const resetBtn = document.getElementById('reset-packages-btn');
+
+      const isFiltered = activeDestinationFilter !== 'All' || activeThemeFilter !== 'All';
       resetBtn.classList.toggle('hidden', !isFiltered);
 
       if (isFiltered) {
         const parts = [];
-        if (currentRegion) {
-          const rObj = INDIA_REGIONS.find((r) => r.id === currentRegion);
-          if (rObj) parts.push(`Region: ${rObj.name}`);
-        }
-        if (currentCategory !== 'All India') parts.push(`Category: ${currentCategory}`);
-        if (currentSearch.trim()) parts.push(`Search: "${currentSearch.trim()}"`);
-        counter.textContent = `Showing ${filtered.length} of ${INDIA_PACKAGES.length} India packages (${parts.join(' • ')})`;
+        if (activeDestinationFilter !== 'All') parts.push(`Destination: ${activeDestinationFilter}`);
+        if (activeThemeFilter !== 'All') parts.push(`Theme: ${activeThemeFilter}`);
+        label.textContent = `Showing ${filtered.length} of ${TOUR_PACKAGES.length} packages (${parts.join(' • ')})`;
       } else {
-        counter.textContent = `Showing all ${INDIA_PACKAGES.length} curated India packages`;
+        label.textContent = `Showing all ${TOUR_PACKAGES.length} India tour packages`;
       }
 
       if (filtered.length === 0) {
         grid.innerHTML = '';
-        emptyState.classList.remove('hidden');
+        empty.classList.remove('hidden');
         return;
       }
 
-      emptyState.classList.add('hidden');
+      empty.classList.add('hidden');
       grid.innerHTML = filtered.map((pkg) => {
         const waUrl = buildWhatsAppUrl(
           `Hello ${SITE_CONFIG.companyName}, I am interested in your ${pkg.title} package (${pkg.routes.join(', ')}). Please share the itinerary and pricing details.`
         );
-        const routeChips = pkg.routes.slice(0, 5).map((r) =>
-          `<span class="px-2.5 py-0.5 rounded-full bg-brand-canvas text-brand-navy text-[11px] font-semibold border border-slate-200">${r}</span>`
-        ).join('');
-        const extraRoutes = pkg.routes.length > 5
-          ? `<span class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 text-[11px] font-semibold">+${pkg.routes.length - 5}</span>`
-          : '';
-
         return `
-          <article class="group bg-white rounded-3xl overflow-hidden shadow-soft hover:shadow-card-hover border border-slate-200/80 flex flex-col transition-all duration-300 hover:-translate-y-1">
-            <!-- Image Header -->
+          <article class="group bg-white rounded-3xl overflow-hidden shadow-soft hover:shadow-card-hover border border-slate-200/90 flex flex-col transition-all duration-300 hover:-translate-y-1">
+            <!-- Photo -->
             <div class="relative h-56 overflow-hidden bg-brand-navy">
               <img src="${pkg.image}" alt="${pkg.title}" loading="lazy"
                    class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                    onerror="this.src='https://placehold.co/900x600/0B3954/F2C17D?text=${encodeURIComponent(pkg.title)}'" />
               <div class="absolute inset-0 bg-gradient-to-t from-brand-navyDark/80 via-transparent to-transparent"></div>
-              <div class="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between gap-2">
-                <span class="px-3 py-1 rounded-full bg-white/95 text-brand-navy text-[11px] font-bold shadow-sm">${pkg.primaryCategory}</span>
-                <span class="px-2.5 py-1 rounded-full bg-brand-navy/80 backdrop-blur-sm text-brand-amberLight text-[10px] font-semibold border border-white/15">${pkg.regionLabel}</span>
-              </div>
+              <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-brand-amber text-brand-navyDark text-[11px] font-bold shadow-sm">
+                ${pkg.categoryBadge}
+              </span>
               <div class="absolute bottom-3.5 left-4 right-4">
-                <h3 class="font-serif text-xl sm:text-2xl font-bold text-white leading-snug drop-shadow-sm">${pkg.title}</h3>
+                <h3 class="font-serif text-xl sm:text-2xl font-bold text-white leading-snug">${pkg.title}</h3>
               </div>
             </div>
 
-            <!-- Card Body -->
+            <!-- Body -->
             <div class="p-5 flex-1 flex flex-col">
-              <div class="flex flex-wrap gap-1.5 mb-3">${routeChips}${extraRoutes}</div>
+              <!-- Location Pin -->
+              <div class="flex items-start gap-1.5 text-xs font-semibold text-brand-teal mb-3">
+                <svg width="15" height="15" class="w-4 h-4 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                </svg>
+                <span>${pkg.location}</span>
+              </div>
+
               <p class="text-sm text-slate-600 leading-relaxed mb-4 flex-1">${pkg.overview}</p>
 
-              <!-- Honest Placeholders -->
+              <!-- Inclusion Icons Strip (SPTL Style) -->
+              <div class="flex flex-wrap items-center gap-2 text-[11px] font-semibold text-slate-600 mb-4 pb-4 border-b border-slate-100">
+                <span class="px-2.5 py-1 rounded-lg bg-brand-canvas border border-slate-200/80">Hotel</span>
+                <span class="px-2.5 py-1 rounded-lg bg-brand-canvas border border-slate-200/80">Private Cab</span>
+                <span class="px-2.5 py-1 rounded-lg bg-brand-canvas border border-slate-200/80">Sightseeing</span>
+                <span class="px-2.5 py-1 rounded-lg bg-brand-canvas border border-slate-200/80">Custom Meals</span>
+              </div>
+
+              <!-- Duration & Price Placeholders -->
               <div class="grid grid-cols-2 gap-2.5 p-3 rounded-2xl bg-brand-canvas border border-slate-200/80 mb-4">
                 <div>
                   <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-400">Duration</span>
@@ -1412,14 +1396,14 @@
                 </div>
               </div>
 
-              <!-- Actions -->
+              <!-- CTAs -->
               <div class="grid grid-cols-2 gap-2.5">
                 <button type="button" onclick="openPackageModal('${pkg.id}')"
-                        class="inline-flex items-center justify-center px-3.5 py-2.5 rounded-xl border-2 border-brand-navy text-brand-navy hover:bg-brand-navy hover:text-white font-bold text-xs sm:text-sm transition-colors">
-                  View Details
+                        class="inline-flex items-center justify-center px-3 py-2.5 rounded-xl border-2 border-brand-navy text-brand-navy hover:bg-brand-navy hover:text-white font-bold text-xs sm:text-sm transition-colors">
+                  See More Details
                 </button>
                 <a href="${waUrl}" target="_blank" rel="noopener noreferrer"
-                   class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-whatsapp hover:bg-whatsapp-hover text-white font-bold text-xs sm:text-sm shadow-sm transition-colors">
+                   class="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-whatsapp hover:bg-whatsapp-hover text-white font-bold text-xs sm:text-sm shadow-sm transition-colors">
                   ${getWhatsAppSvg('wa-icon-sm', 16)}
                   <span>WhatsApp</span>
                 </a>
@@ -1431,29 +1415,73 @@
     }
 
     /**
-     * RENDER TRAVEL VIBES / TOUR THEMES
+     * RENDER CAR & CAB RENTAL FLEET
+     */
+    function renderFleet() {
+      document.getElementById('fleet-grid').innerHTML = FLEET_VEHICLES.map((car) => {
+        const waUrl = buildWhatsAppUrl(
+          `Hello ${SITE_CONFIG.companyName}, I would like to enquire about renting a ${car.name} (${car.capacity}) for an India trip. Please share availability and rates.`
+        );
+        return `
+          <div class="bg-white rounded-3xl overflow-hidden shadow-soft hover:shadow-card-hover border border-slate-200/90 flex flex-col transition-all duration-300 hover:-translate-y-1 reveal">
+            <div class="relative h-44 overflow-hidden bg-brand-navy">
+              <img src="${car.image}" alt="${car.name}" loading="lazy"
+                   class="w-full h-full object-cover"
+                   onerror="this.src='https://placehold.co/700x450/0B3954/F2C17D?text=${encodeURIComponent(car.name)}'" />
+              <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-brand-navy/90 text-brand-amberLight text-[11px] font-bold">
+                ${car.capacity}
+              </span>
+            </div>
+            <div class="p-5 flex-1 flex flex-col">
+              <h3 class="font-serif text-lg font-bold text-brand-navy mb-1">${car.name}</h3>
+              <p class="text-xs text-slate-500 mb-3">${car.idealFor}</p>
+              <div class="flex flex-wrap gap-1.5 mb-4">
+                ${car.features.map((f) => `<span class="px-2.5 py-0.5 rounded-full bg-brand-canvas text-brand-teal text-[11px] font-semibold border border-slate-200">${f}</span>`).join('')}
+              </div>
+              <div class="mt-auto pt-3 border-t border-slate-100 flex items-center justify-between gap-2 mb-3">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Tariff</span>
+                <span class="text-xs font-bold text-brand-navy">${car.rate}</span>
+              </div>
+              <a href="${waUrl}" target="_blank" rel="noopener noreferrer"
+                 class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-whatsapp hover:bg-whatsapp-hover text-white font-bold text-xs sm:text-sm shadow-sm transition-colors">
+                ${getWhatsAppSvg('wa-icon-sm', 16)}
+                <span>Book via WhatsApp</span>
+              </a>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    /**
+     * RENDER ALL 8 TOUR THEMES
      */
     function renderThemes() {
       document.getElementById('themes-grid').innerHTML = TOUR_THEMES.map((theme) => {
-        const waUrl = buildWhatsAppUrl(`Hello ${SITE_CONFIG.companyName}, I am interested in your ${theme.title} across India. Please share details.`);
+        const waUrl = buildWhatsAppUrl(
+          `Hello ${SITE_CONFIG.companyName}, I am interested in your ${theme.title} (${theme.destinations}). Please share package options.`
+        );
         return `
-          <div class="group relative h-64 rounded-3xl overflow-hidden shadow-soft hover:shadow-card-hover transition-all duration-300 reveal">
-            <img src="${theme.image}" alt="${theme.title}" loading="lazy"
-                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                 onerror="this.src='https://placehold.co/800x600/0B3954/F2C17D?text=${encodeURIComponent(theme.title)}'" />
-            <div class="absolute inset-0 bg-gradient-to-t from-brand-navyDark/95 via-brand-navyDark/45 to-transparent"></div>
-            <div class="absolute inset-x-0 bottom-0 p-5 flex flex-col">
-              <h3 class="font-serif text-xl font-bold text-white leading-snug mb-1">${theme.title}</h3>
-              <p class="text-xs text-slate-200 mb-3.5">${theme.places}</p>
+          <div class="group bg-brand-canvas rounded-3xl overflow-hidden border border-slate-200/90 shadow-soft hover:shadow-card-hover flex flex-col transition-all duration-300 reveal">
+            <div class="relative h-44 overflow-hidden bg-brand-navy">
+              <img src="${theme.image}" alt="${theme.title}" loading="lazy"
+                   class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                   onerror="this.src='https://placehold.co/700x450/0B3954/F2C17D?text=${encodeURIComponent(theme.title)}'" />
+              <div class="absolute inset-0 bg-gradient-to-t from-brand-navyDark/85 via-transparent to-transparent"></div>
+              <h3 class="absolute bottom-3 left-4 right-4 font-serif text-lg font-bold text-white leading-snug">${theme.title}</h3>
+            </div>
+            <div class="p-5 flex-1 flex flex-col">
+              <p class="text-xs font-bold text-brand-teal mb-2">${theme.destinations}</p>
+              <p class="text-xs text-slate-600 leading-relaxed mb-4 flex-1">${theme.description}</p>
               <div class="flex items-center gap-2">
-                <button type="button" onclick="filterByCategory('${theme.filterCategory}', true)"
-                        class="px-3.5 py-1.5 rounded-full bg-brand-amber hover:bg-brand-amberLight text-brand-navyDark font-bold text-xs transition-colors">
-                  Explore
+                <button type="button" onclick="selectTheme('${theme.title.replace(/'/g, "\\'")}')"
+                        class="flex-1 px-3 py-2 rounded-xl bg-brand-navy hover:bg-brand-teal text-white font-bold text-xs transition-colors">
+                  Explore Packages
                 </button>
                 <a href="${waUrl}" target="_blank" rel="noopener noreferrer"
-                   class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/15 hover:bg-whatsapp text-white backdrop-blur-sm font-semibold text-xs transition-colors">
-                  ${getWhatsAppSvg('wa-icon-sm', 14)}
-                  <span>Enquire</span>
+                   aria-label="WhatsApp Enquiry for ${theme.title}"
+                   class="inline-flex items-center justify-center p-2 rounded-xl bg-whatsapp hover:bg-whatsapp-hover text-white transition-colors">
+                  ${getWhatsAppSvg('wa-icon-sm', 16)}
                 </a>
               </div>
             </div>
@@ -1463,11 +1491,19 @@
     }
 
     /**
-     * RENDER SERVICES, WHY CHOOSE US & FAQS
+     * RENDER SERVICES & WHY CHOOSE US
      */
-    function renderServicesAndWhyUs() {
-      document.getElementById('services-grid').innerHTML = SERVICES.map((s, i) => `
-        <div class="p-6 rounded-2xl bg-white border border-slate-200/80 shadow-soft hover:shadow-card-hover hover:border-brand-teal/40 transition-all reveal">
+    function renderServicesAndWhyChoose() {
+      document.getElementById('why-choose-grid').innerHTML = WHY_CHOOSE_ITEMS.map((item, i) => `
+        <div class="p-5 rounded-2xl bg-white/5 border border-white/10 hover:border-brand-amber/40 transition-colors">
+          <span class="inline-block text-xs font-bold text-brand-amberLight mb-2">0${i + 1}</span>
+          <h4 class="font-serif text-base font-bold text-white mb-1.5">${item.title}</h4>
+          <p class="text-xs text-slate-300 leading-relaxed">${item.desc}</p>
+        </div>
+      `).join('');
+
+      document.getElementById('services-grid').innerHTML = TRAVEL_SERVICES.map((s, i) => `
+        <div class="p-6 rounded-2xl bg-brand-canvas border border-slate-200/90 hover:border-brand-teal/50 hover:shadow-soft transition-all reveal">
           <div class="w-10 h-10 rounded-xl bg-brand-navy text-brand-amberLight font-serif font-bold text-sm flex items-center justify-center mb-4">
             0${i + 1}
           </div>
@@ -1475,88 +1511,48 @@
           <p class="text-sm text-slate-600 leading-relaxed">${s.desc}</p>
         </div>
       `).join('');
-
-      document.getElementById('why-us-grid').innerHTML = WHY_CHOOSE.map((item, i) => `
-        <div class="p-5 rounded-2xl bg-white/5 border border-white/10 hover:border-brand-amber/40 transition-colors">
-          <span class="inline-block text-xs font-bold text-brand-amberLight mb-2">0${i + 1}</span>
-          <h3 class="font-serif text-base font-bold text-white mb-1.5">${item.title}</h3>
-          <p class="text-xs text-slate-300 leading-relaxed">${item.desc}</p>
-        </div>
-      `).join('');
-    }
-
-    function renderFaqs() {
-      document.getElementById('faq-list').innerHTML = FAQS.map((faq, idx) => `
-        <div class="bg-white rounded-2xl border border-slate-200/90 overflow-hidden shadow-sm">
-          <button type="button" onclick="toggleFaq(${idx})" aria-expanded="false" id="faq-btn-${idx}"
-                  class="w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-semibold text-brand-navy hover:bg-brand-canvas/60 transition-colors">
-            <span class="text-sm sm:text-base">${faq.q}</span>
-            <svg id="faq-icon-${idx}" width="20" height="20" class="w-5 h-5 text-brand-teal flex-shrink-0 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
-            </svg>
-          </button>
-          <div id="faq-panel-${idx}" class="hidden px-6 pb-5 text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3">
-            ${faq.a}
-          </div>
-        </div>
-      `).join('');
-    }
-
-    function toggleFaq(idx) {
-      const panel = document.getElementById(`faq-panel-${idx}`);
-      const icon = document.getElementById(`faq-icon-${idx}`);
-      const btn = document.getElementById(`faq-btn-${idx}`);
-      const isHidden = panel.classList.contains('hidden');
-      panel.classList.toggle('hidden', !isHidden);
-      icon.classList.toggle('rotate-180', isHidden);
-      btn.setAttribute('aria-expanded', String(isHidden));
     }
 
     /**
-     * FILTER ACTIONS
+     * FILTER HELPERS
      */
-    function scrollToTrips() {
-      document.getElementById('trips').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    function scrollToPackages() {
+      document.getElementById('packages').scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
 
-    function searchByDestination(term) {
-      currentSearch = term;
-      currentRegion = '';
-      currentCategory = 'All India';
-      document.getElementById('hero-search-input').value = term;
-      renderRegions();
-      renderCategoryFilters();
+    function selectDestination(destId) {
+      activeDestinationFilter = destId;
+      activeThemeFilter = 'All';
+      document.getElementById('finder-destination').value = destId;
+      document.getElementById('finder-theme').value = 'All';
+      renderPackageFilterTabs();
       renderPackages();
-      scrollToTrips();
+      scrollToPackages();
     }
 
-    function filterByRegion(regionId) {
-      currentRegion = currentRegion === regionId ? '' : regionId;
-      currentCategory = 'All India';
-      currentSearch = '';
-      document.getElementById('hero-search-input').value = '';
-      renderRegions();
-      renderCategoryFilters();
+    function selectTheme(themeTitle) {
+      activeThemeFilter = themeTitle;
+      activeDestinationFilter = 'All';
+      document.getElementById('finder-destination').value = 'All';
+      document.getElementById('finder-theme').value = themeTitle;
+      renderPackageFilterTabs();
       renderPackages();
-      scrollToTrips();
+      scrollToPackages();
     }
 
-    function filterByCategory(category, shouldScroll = false) {
-      currentCategory = category;
-      currentRegion = '';
-      renderRegions();
-      renderCategoryFilters();
+    function filterByTab(tab) {
+      activeDestinationFilter = tab;
+      document.getElementById('finder-destination').value = tab;
+      renderPackageFilterTabs();
       renderPackages();
-      if (shouldScroll) scrollToTrips();
     }
 
-    function resetAllFilters() {
-      currentSearch = '';
-      currentCategory = 'All India';
-      currentRegion = '';
-      document.getElementById('hero-search-input').value = '';
-      renderRegions();
-      renderCategoryFilters();
+    function resetPackageFilters() {
+      activeDestinationFilter = 'All';
+      activeThemeFilter = 'All';
+      document.getElementById('finder-destination').value = 'All';
+      document.getElementById('finder-theme').value = 'All';
+      renderPackageFilterTabs();
       renderPackages();
     }
 
@@ -1569,11 +1565,11 @@
     const modalContent = document.getElementById('modal-content');
 
     function openPackageModal(pkgId) {
-      const pkg = INDIA_PACKAGES.find((p) => p.id === pkgId);
+      const pkg = TOUR_PACKAGES.find((p) => p.id === pkgId);
       if (!pkg) return;
 
       const waUrl = buildWhatsAppUrl(
-        `Hello ${SITE_CONFIG.companyName}, I am interested in the ${pkg.title} package (${pkg.routes.join(', ')}). Please share the customizable itinerary and pricing details.`
+        `Hello ${SITE_CONFIG.companyName}, I am interested in your ${pkg.title} package (${pkg.routes.join(', ')}). Please share the customizable itinerary and pricing details.`
       );
 
       modalContent.innerHTML = `
@@ -1582,7 +1578,7 @@
                onerror="this.src='https://placehold.co/900x500/0B3954/F2C17D?text=${encodeURIComponent(pkg.title)}'" />
           <div class="absolute inset-0 bg-gradient-to-t from-brand-navyDark/90 via-brand-navyDark/25 to-transparent"></div>
           <div class="absolute bottom-5 left-6 right-12">
-            <span class="inline-block px-3 py-1 rounded-full bg-brand-amber text-brand-navyDark text-[11px] font-bold uppercase tracking-wider mb-2">${pkg.regionLabel}</span>
+            <span class="inline-block px-3 py-1 rounded-full bg-brand-amber text-brand-navyDark text-[11px] font-bold uppercase tracking-wider mb-2">${pkg.categoryBadge}</span>
             <h3 id="modal-title" class="font-serif text-2xl sm:text-3xl font-bold text-white">${pkg.title}</h3>
           </div>
         </div>
@@ -1601,40 +1597,28 @@
           </div>
 
           <div>
-            <h4 class="text-xs font-bold uppercase tracking-wider text-brand-teal mb-2.5">Route Stops</h4>
+            <h4 class="text-xs font-bold uppercase tracking-wider text-brand-teal mb-2.5">Destinations Covered</h4>
             <div class="flex flex-wrap gap-2">
               ${pkg.routes.map((r) => `<span class="px-3 py-1 rounded-full bg-brand-canvas text-brand-navy text-xs font-semibold border border-slate-200">${r}</span>`).join('')}
             </div>
           </div>
 
           <div>
-            <h4 class="text-xs font-bold uppercase tracking-wider text-brand-navy mb-2.5">Customizable Highlights</h4>
+            <h4 class="text-xs font-bold uppercase tracking-wider text-brand-navy mb-2.5">Key Highlights</h4>
             <ul class="space-y-2 text-sm text-slate-600">
               ${pkg.highlights.map((h) => `<li class="flex items-start gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-brand-amber mt-2 flex-shrink-0"></span><span>${h}</span></li>`).join('')}
             </ul>
           </div>
 
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 p-4 rounded-2xl bg-slate-50 border border-slate-200/80 text-xs sm:text-sm">
-            <div>
-              <h4 class="font-bold text-brand-navy mb-2">Sample Itinerary Structure</h4>
-              <p class="text-slate-600 leading-relaxed">
-                Day-by-day schedule is 100% customizable based on your arrival city, preferred pace, and number of nights.
-              </p>
-            </div>
-            <div>
-              <h4 class="font-bold text-brand-navy mb-2">Typical Arrangements</h4>
-              <ul class="space-y-1 text-slate-600">
-                <li>&bull; Comfortable hotel / stay reservations</li>
-                <li>&bull; Private cab &amp; sightseeing transfers</li>
-                <li>&bull; Dedicated GO SAFE WhatsApp assistance</li>
-              </ul>
-            </div>
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 text-xs sm:text-sm text-slate-600">
+            <strong class="text-brand-navy block mb-1">Customizable Inclusions:</strong>
+            Comfortable hotel stays, private AC cab &amp; chauffeur for sightseeing, and dedicated GO SAFE WhatsApp assistance. Day-by-day itinerary is tailored to your travel dates.
           </div>
 
           <a href="${waUrl}" target="_blank" rel="noopener noreferrer"
              class="w-full inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-xl bg-whatsapp hover:bg-whatsapp-hover text-white font-bold text-sm sm:text-base shadow-lg transition-colors">
             ${getWhatsAppSvg('wa-icon-md', 20)}
-            <span>Enquire on WhatsApp for Itinerary &amp; Pricing</span>
+            <span>WhatsApp Enquiry for Itinerary &amp; Pricing</span>
           </a>
         </div>
       `;
@@ -1659,10 +1643,10 @@
     }
 
     /**
-     * INTERACTIVE EVENTS
+     * EVENTS & SCROLL REVEAL
      */
     function setupEvents() {
-      // Mobile Menu
+      // Mobile menu toggle
       const mobileBtn = document.getElementById('mobile-menu-btn');
       const mobileMenu = document.getElementById('mobile-menu');
       const iconOpen = document.getElementById('menu-icon-open');
@@ -1688,60 +1672,37 @@
         link.addEventListener('click', () => toggleMenu(true));
       });
 
-      // Hero Live Search
-      const searchInput = document.getElementById('hero-search-input');
-      searchInput.addEventListener('input', (e) => {
-        currentSearch = e.target.value;
-        renderPackages();
+      // Hero arrows
+      document.getElementById('hero-prev').addEventListener('click', () => {
+        goToSlide(activeSlideIndex - 1);
+        startSlideAutoplay();
+      });
+      document.getElementById('hero-next').addEventListener('click', () => {
+        goToSlide(activeSlideIndex + 1);
+        startSlideAutoplay();
       });
 
-      document.getElementById('hero-search-form').addEventListener('submit', (e) => {
+      // Trip Finder Bar submit
+      document.getElementById('trip-finder-form').addEventListener('submit', (e) => {
         e.preventDefault();
-        currentSearch = searchInput.value;
+        activeDestinationFilter = document.getElementById('finder-destination').value;
+        activeThemeFilter = document.getElementById('finder-theme').value;
+        renderPackageFilterTabs();
         renderPackages();
-        scrollToTrips();
+        scrollToPackages();
       });
 
-      document.getElementById('reset-filters-btn').addEventListener('click', resetAllFilters);
+      document.getElementById('reset-packages-btn').addEventListener('click', resetPackageFilters);
 
-      // Custom India Trip Builder Form
-      document.getElementById('custom-trip-form').addEventListener('submit', (e) => {
-        e.preventDefault();
-        const dest = document.getElementById('ct-destination').value.trim();
-        const style = document.getElementById('ct-style').value;
-        const month = document.getElementById('ct-month').value.trim() || 'Flexible';
-        const travelers = document.getElementById('ct-travelers').value.trim() || '2';
-        const fb = document.getElementById('custom-trip-feedback');
-
-        if (!dest) {
-          fb.className = 'p-3.5 rounded-xl text-xs font-semibold bg-red-50 text-red-700 border border-red-200';
-          fb.textContent = 'Please enter your desired destination in India.';
-          fb.classList.remove('hidden');
-          return;
-        }
-
-        const msg = [
-          `Hello ${SITE_CONFIG.companyName}, I would like a custom India trip quote:`,
-          `• Destination: ${dest}`,
-          `• Travel Style: ${style}`,
-          `• Preferred Month: ${month}`,
-          `• Travelers: ${travelers}`
-        ].join('\n');
-
-        const url = buildWhatsAppUrl(msg);
-        fb.className = 'p-3.5 rounded-xl text-xs font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200';
-        fb.innerHTML = `Opening WhatsApp with your custom trip request! <a href="${url}" target="_blank" rel="noopener noreferrer" class="underline font-bold">Click here if it did not open.</a>`;
-        fb.classList.remove('hidden');
-        window.open(url, '_blank', 'noopener,noreferrer');
-      });
-
-      // Contact Form
+      // Contact Enquiry Form
       document.getElementById('contact-enquiry-form').addEventListener('submit', (e) => {
         e.preventDefault();
         const name = document.getElementById('cf-name').value.trim();
         const phone = document.getElementById('cf-phone').value.trim();
-        const pkg = document.getElementById('cf-package').value;
-        const date = document.getElementById('cf-date').value.trim() || 'Flexible';
+        const dest = document.getElementById('cf-destination').value;
+        const type = document.getElementById('cf-type').value;
+        const month = document.getElementById('cf-month').value.trim() || 'Flexible';
+        const travelers = document.getElementById('cf-travelers').value.trim() || '2';
         const message = document.getElementById('cf-message').value.trim() || 'None';
         const fb = document.getElementById('contact-form-feedback');
 
@@ -1756,26 +1717,28 @@
           `Hello ${SITE_CONFIG.companyName}, I would like to enquire about a trip:`,
           `• Name: ${name}`,
           `• Phone: ${phone}`,
-          `• Interested In: ${pkg}`,
-          `• Preferred Month: ${date}`,
+          `• Destination: ${dest}`,
+          `• Trip Type: ${type}`,
+          `• Travel Month: ${month}`,
+          `• Travelers: ${travelers}`,
           `• Message: ${message}`
         ].join('\n');
 
         const url = buildWhatsAppUrl(msg);
         fb.className = 'mb-5 p-4 rounded-xl text-sm font-medium bg-emerald-50 text-emerald-800 border border-emerald-200';
-        fb.innerHTML = `Thank you, <strong>${name}</strong>! Opening WhatsApp with your enquiry. <a href="${url}" target="_blank" rel="noopener noreferrer" class="underline font-bold">Tap here to open manually.</a>`;
+        fb.innerHTML = `Thank you, <strong>${name}</strong>! Opening WhatsApp with your enquiry. <a href="${url}" target="_blank" rel="noopener noreferrer" class="underline font-bold">Click here if it did not open.</a>`;
         fb.classList.remove('hidden');
         window.open(url, '_blank', 'noopener,noreferrer');
       });
 
-      // Modal Close
+      // Modal close
       document.getElementById('modal-close-btn').addEventListener('click', closePackageModal);
       modalBackdrop.addEventListener('click', closePackageModal);
       document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape' && !modal.classList.contains('hidden')) closePackageModal();
       });
 
-      // Scroll Reveal Observer
+      // Scroll reveal observer
       const observer = new IntersectionObserver(
         (entries) => {
           entries.forEach((entry) => {
@@ -1790,15 +1753,16 @@
       document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
     }
 
-    // Boot Application
+    // Initialize
     document.addEventListener('DOMContentLoaded', () => {
       renderStaticElements();
-      renderRegions();
-      renderCategoryFilters();
+      renderHeroCarousel();
+      renderDestinations();
+      renderPackageFilterTabs();
       renderPackages();
+      renderFleet();
       renderThemes();
-      renderServicesAndWhyUs();
-      renderFaqs();
+      renderServicesAndWhyChoose();
       setupEvents();
     });
   </script>
